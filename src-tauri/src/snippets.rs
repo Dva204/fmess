@@ -41,6 +41,7 @@ pub fn normalize_trigger(raw: &str) -> String {
         .collect()
 }
 
+#[cfg(test)]
 pub fn render_template(content: &str, chat_name: Option<&str>) -> String {
     let name = chat_name.map(str::trim).unwrap_or("");
     content.replace("{ten}", name)

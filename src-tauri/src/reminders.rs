@@ -152,7 +152,8 @@ pub fn add_reminder<R: Runtime>(
     delay_minutes: u64,
 ) -> Result<Reminder, String> {
     features::require(&app, Feature::Reminders)?;
-    let tid = thread_id.trim();
+    let parsed = parse_thread_id(&thread_id).unwrap_or_else(|| thread_id.trim().to_string());
+    let tid = parsed.as_str();
     if tid.is_empty() {
         return Err("Open a chat first to add a reminder".into());
     }
@@ -193,7 +194,8 @@ pub fn get_chat_note<R: Runtime>(app: AppHandle<R>, thread_id: String) -> Result
 #[tauri::command]
 pub fn set_chat_note<R: Runtime>(app: AppHandle<R>, thread_id: String, note: String) -> Result<(), String> {
     features::require(&app, Feature::Reminders)?;
-    let tid = thread_id.trim();
+    let parsed = parse_thread_id(&thread_id).unwrap_or_else(|| thread_id.trim().to_string());
+    let tid = parsed.as_str();
     if tid.is_empty() {
         return Err("Invalid thread ID".into());
     }
