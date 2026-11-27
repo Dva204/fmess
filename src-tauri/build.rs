@@ -53,6 +53,16 @@ fn main() {
                 "activate_license",
                 "deactivate_license",
                 "check_feature",
+                "list_accounts",
+                "add_account",
+                "rename_account",
+                "remove_account",
+                "switch_account",
+                "get_lock_status",
+                "set_lock_pin",
+                "disable_lock",
+                "lock_now",
+                "unlock_with_pin",
             ])),
     )
     .expect("failed to run tauri-build");

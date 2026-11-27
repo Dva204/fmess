@@ -3,7 +3,8 @@
   "identifier": "messenger-web",
   "description": "Lets facebook.com/messages show and clear native notifications, report its unread chat count, switch the title bar for the photo viewer, open the account menu, use the menu bar's shortcuts on Windows and Linux, report Messenger's preferences, keep the widths its panes are dragged to, keep Facebook's bar shown or hidden, drag the window by its title strip and show a finished download in its folder, start fMess again when its encrypted chats stay stuck after a reload, and let the notification plugin's page script ask whether notifications are allowed, and nothing else.",
   "windows": [
-    "main"
+    "main",
+    "account-*"
   ],
   "remote": {
     "urls": [
@@ -25,6 +26,9 @@
     "allow-show-download",
     "allow-restart-for-stuck-chats",
     "allow-check-feature",
+    "allow-list-accounts",
+    "allow-switch-account",
+    "allow-lock-now",
     "core:window:allow-start-dragging",
     "core:window:allow-internal-toggle-maximize"
   ]

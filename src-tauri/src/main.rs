@@ -2,6 +2,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod about;
+mod accounts;
+mod app_lock;
 mod badge;
 mod dnd;
 mod downloads;
@@ -95,17 +97,29 @@ fn main() {
             license::activate_license,
             license::deactivate_license,
             features::check_feature,
+            accounts::list_accounts,
+            accounts::add_account,
+            accounts::rename_account,
+            accounts::remove_account,
+            accounts::switch_account,
+            app_lock::get_lock_status,
+            app_lock::set_lock_pin,
+            app_lock::disable_lock,
+            app_lock::lock_now,
+            app_lock::unlock_with_pin,
         ])
         .on_menu_event(menu::handle)
         .setup(|app| {
             let handle = app.handle();
             license::init(handle);
+            accounts::init(handle);
             let settings = settings::init(handle);
             #[cfg(windows)]
             notify::register_app_id(handle, settings.app_name());
             handle.set_theme(settings::messenger_theme(settings.messenger_dark_mode.as_deref()));
             webview::create_main_window(handle, &settings)?;
             window_tools::init(handle, &settings);
+            app_lock::init(handle);
             menu::install(handle)?;
             icon::apply(handle);
             notify::route_clicks(handle)?;
@@ -115,8 +129,11 @@ fn main() {
             Ok(())
         })
         .on_window_event(|window, event| {
+            if let WindowEvent::Focused(true) = event {
+                app_lock::touch_activity(window.app_handle());
+            }
             if let WindowEvent::CloseRequested { api, .. } = event {
-                if window.label() != MAIN_WINDOW {
+                if window.label() != MAIN_WINDOW && !window.label().starts_with(accounts::ACCOUNT_WINDOW_PREFIX) {
                     return;
                 }
                 if settings::current(window.app_handle()).close_to_tray {
@@ -139,7 +156,18 @@ fn main() {
 }
 
 pub fn show_main_window<R: Runtime>(app: &AppHandle<R>) {
-    if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
+    if app_lock::is_locked(app) {
+        if let Some(lock) = app.get_webview_window(app_lock::LOCK_WINDOW) {
+            let _ = lock.show();
+            let _ = lock.set_focus();
+        }
+        return;
+    }
+    let active_label = app
+        .try_state::<accounts::AccountsState>()
+        .map(|_| accounts::window_label_for(&accounts::current_view(app).active_id))
+        .unwrap_or_else(|| MAIN_WINDOW.to_string());
+    if let Some(window) = app.get_webview_window(&active_label).or_else(|| app.get_webview_window(MAIN_WINDOW)) {
         let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();

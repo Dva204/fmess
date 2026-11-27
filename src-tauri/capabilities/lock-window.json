@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "lock-window",
+  "description": "The local App Lock screen can only query lock status and submit a PIN to unlock.",
+  "windows": [
+    "lock"
+  ],
+  "permissions": [
+    "allow-get-lock-status",
+    "allow-unlock-with-pin"
+  ]
+}

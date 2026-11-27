@@ -2,7 +2,7 @@ use std::sync::atomic::{AtomicI64, Ordering};
 
 use tauri::{Manager, Runtime, WebviewWindow};
 
-use crate::{settings, MAIN_WINDOW};
+use crate::{accounts, settings, MAIN_WINDOW};
 
 /// The unread chat count inject.js last reported.
 static UNREAD: AtomicI64 = AtomicI64::new(0);
@@ -10,13 +10,25 @@ static UNREAD: AtomicI64 = AtomicI64::new(0);
 /// Called by inject.js with the number of unread chats in the list. (The page
 /// title counts Facebook's own notifications, so it can't be used.)
 #[tauri::command]
-pub fn set_unread_count<R: Runtime>(app: tauri::AppHandle<R>, count: i64) {
+pub fn set_unread_count<R: Runtime>(window: WebviewWindow<R>, count: i64) {
+    let app = window.app_handle();
+    let total = accounts::update_unread(app, window.label(), count);
     #[cfg(debug_assertions)]
-    eprintln!("[fmess] unread chats: {count}");
-    UNREAD.store(count, Ordering::Relaxed);
-    if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
-        refresh(&window);
+    eprintln!("[amess] unread chats ({}): {count}, total: {total}", window.label());
+    UNREAD.store(total, Ordering::Relaxed);
+    if let Some(main) = app.get_webview_window(MAIN_WINDOW) {
+        refresh(&main);
     }
+    apply_count(&window, count);
+}
+
+pub fn apply_count<R: Runtime>(window: &WebviewWindow<R>, count: i64) {
+    let shown = if settings::current(window.app_handle()).badge {
+        count
+    } else {
+        0
+    };
+    show(window, shown);
 }
 
 /// Shows the last reported count, or nothing when the badge is turned off.

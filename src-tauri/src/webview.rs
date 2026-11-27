@@ -86,6 +86,52 @@ pub fn create_main_window<R: Runtime>(app: &AppHandle<R>, settings: &Settings) -
     Ok(())
 }
 
+/// Pro #1: Creates an isolated webview window for a secondary account.
+pub fn create_account_window<R: Runtime>(
+    app: &AppHandle<R>,
+    account_id: &str,
+    settings: &Settings,
+) -> tauri::Result<()> {
+    let label = crate::accounts::window_label_for(account_id);
+    if app.get_webview_window(&label).is_some() {
+        return Ok(());
+    }
+    let mut builder = WebviewWindowBuilder::new(app, &label, WebviewUrl::External(messages_url()))
+        .title(format!("{} — {account_id}", settings.app_name()))
+        .inner_size(1100.0, 760.0)
+        .min_inner_size(420.0, 520.0)
+        .visible(false)
+        .on_page_load(|window, payload| match payload.event() {
+            PageLoadEvent::Started => {
+                if should_leave_feed(payload.url()) {
+                    let _ = window.navigate(messages_url());
+                }
+            }
+            PageLoadEvent::Finished => {
+                let settings = settings::current(window.app_handle());
+                let _ = window.eval(settings::page_settings_script(window.app_handle(), &settings));
+            }
+        });
+    #[cfg(not(target_os = "macos"))]
+    if let Some(dir) = crate::accounts::data_dir_for(app, account_id) {
+        let _ = std::fs::create_dir_all(&dir);
+        builder = builder.data_directory(dir);
+    }
+    #[cfg(target_os = "macos")]
+    {
+        builder = builder.data_store_identifier(crate::accounts::data_store_id_for(account_id));
+    }
+    let window = configure(builder, app, &label).build()?;
+    if settings.always_on_top {
+        let _ = window.set_always_on_top(true);
+    }
+    if settings.zoom != 1.0 {
+        let _ = window.set_zoom(settings.zoom);
+    }
+    icon::apply_to(&window);
+    Ok(())
+}
+
 /// WebKit draws a page at most about 60 times a second, even on a 120 Hz
 /// (ProMotion) screen where Chrome draws 120, so scrolling and animations
 /// looked less smooth than in a browser. Safari's Develop menu turns this off
