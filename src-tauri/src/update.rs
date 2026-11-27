@@ -64,8 +64,8 @@ async fn check<R: Runtime>(app: &AppHandle<R>, asked: bool) {
             let version = app.package_info().version.to_string();
             app.dialog()
                 .message(match lang {
-                    Lang::En => format!("fMess {version} is the newest version."),
-                    Lang::Vi => format!("fMess {version} là phiên bản mới nhất."),
+                    Lang::En => format!("aMess {version} is the newest version."),
+                    Lang::Vi => format!("aMess {version} là phiên bản mới nhất."),
                 })
                 .title(pick(lang, "You're up to date", "Bạn đang dùng bản mới nhất"))
                 .show(|_| {});
@@ -73,8 +73,8 @@ async fn check<R: Runtime>(app: &AppHandle<R>, asked: bool) {
         Err(err) if asked => {
             app.dialog()
                 .message(match lang {
-                    Lang::En => format!("fMess couldn't check for updates.\n\n{err}"),
-                    Lang::Vi => format!("fMess không kiểm tra được bản cập nhật.\n\n{err}"),
+                    Lang::En => format!("aMess couldn't check for updates.\n\n{err}"),
+                    Lang::Vi => format!("aMess không kiểm tra được bản cập nhật.\n\n{err}"),
                 })
                 .title(pick(lang, "Check for Updates", "Kiểm tra cập nhật"))
                 .kind(MessageDialogKind::Warning)
@@ -94,14 +94,14 @@ async fn check<R: Runtime>(app: &AppHandle<R>, asked: bool) {
 /// software): its updates are downloaded for the user to use in its place,
 /// not installed.
 const PORTABLE: bool = option_env!("FMESS_PORTABLE").is_some();
-const PORTABLE_DOWNLOAD: &str = "https://github.com/toanbku/fmess/releases/latest/download/fMess-windows-portable.exe";
+const PORTABLE_DOWNLOAD: &str = "https://github.com/Dva204/fmess/releases/latest/download/aMess-windows-portable.exe";
 
 fn offer<R: Runtime>(app: &AppHandle<R>, update: Update) {
     let lang = i18n::current(app);
     let current = app.package_info().version.to_string();
     let available = match lang {
-        Lang::En => format!("fMess {} is available. You have {current}.", update.version),
-        Lang::Vi => format!("Đã có fMess {}. Bạn đang dùng bản {current}.", update.version),
+        Lang::En => format!("aMess {} is available. You have {current}.", update.version),
+        Lang::Vi => format!("Đã có aMess {}. Bạn đang dùng bản {current}.", update.version),
     };
     let notes = update.body.as_deref().and_then(|notes| notes_in(notes, lang));
     let mut message = match notes {
@@ -111,14 +111,14 @@ fn offer<R: Runtime>(app: &AppHandle<R>, update: Update) {
     if PORTABLE {
         message.push_str(pick(
             lang,
-            "\n\nThis fMess runs without installing: download the new one and use it in place of this file.",
-            "\n\nBản fMess này chạy không cần cài: tải bản mới về rồi dùng thay cho file này.",
+            "\n\nThis aMess runs without installing: download the new one and use it in place of this file.",
+            "\n\nBản aMess này chạy không cần cài: tải bản mới về rồi dùng thay cho file này.",
         ));
     }
     let handle = app.clone();
     app.dialog()
         .message(message)
-        .title(pick(lang, "A new version of fMess is available", "Đã có phiên bản fMess mới"))
+        .title(pick(lang, "A new version of aMess is available", "Đã có phiên bản aMess mới"))
         .buttons(MessageDialogButtons::OkCancelCustom(
             if PORTABLE {
                 pick(lang, "Download", "Tải về")
@@ -144,8 +144,8 @@ fn offer<R: Runtime>(app: &AppHandle<R>, update: Update) {
                         handle
                             .dialog()
                             .message(match lang {
-                                Lang::En => format!("fMess couldn't install the update.\n\n{err}"),
-                                Lang::Vi => format!("fMess không cài được bản cập nhật.\n\n{err}"),
+                                Lang::En => format!("aMess couldn't install the update.\n\n{err}"),
+                                Lang::Vi => format!("aMess không cài được bản cập nhật.\n\n{err}"),
                             })
                             .title(pick(lang, "Update failed", "Cập nhật không thành công"))
                             .kind(MessageDialogKind::Error)

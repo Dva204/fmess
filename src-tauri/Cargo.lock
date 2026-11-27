@@ -33,6 +33,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "amess"
+version = "0.1.0"
+dependencies = [
+ "base64 0.21.7",
+ "block2",
+ "cssparser",
+ "fontdb",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-intents",
+ "objc2-user-notifications",
+ "serde",
+ "serde_json",
+ "sys-locale",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-updater",
+ "tauri-plugin-window-state",
+ "tokio",
+ "ttf-parser",
+ "webview2-com",
+ "windows-core",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "android_system_properties"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1050,38 +1082,6 @@ dependencies = [
  "crc32fast",
  "miniz_oxide 0.9.1",
  "zlib-rs",
-]
-
-[[package]]
-name = "fmess"
-version = "0.1.37"
-dependencies = [
- "base64 0.21.7",
- "block2",
- "cssparser",
- "fontdb",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "objc2-intents",
- "objc2-user-notifications",
- "serde",
- "serde_json",
- "sys-locale",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
- "tauri-plugin-updater",
- "tauri-plugin-window-state",
- "tokio",
- "ttf-parser",
- "webview2-com",
- "windows-core",
- "windows-sys 0.61.2",
 ]
 
 [[package]]

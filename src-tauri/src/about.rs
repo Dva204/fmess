@@ -5,9 +5,9 @@ use tauri::{AppHandle, Runtime};
 
 use crate::i18n::{self, Lang};
 
-pub const REPOSITORY: &str = "https://github.com/toanbku/fmess";
-const AUTHOR: (&str, &str) = ("Toan Ho", "https://github.com/toanbku");
-const WEBSITE: &str = "https://fmess.app";
+pub const REPOSITORY: &str = "https://github.com/Dva204/fmess";
+const AUTHOR: (&str, &str) = ("Đỗ Văn An", "https://github.com/Dva204");
+const WEBSITE: &str = "https://github.com/Dva204/fmess";
 
 #[cfg(target_os = "macos")]
 pub fn show<R: Runtime>(app: &AppHandle<R>) {
@@ -68,7 +68,7 @@ pub fn show<R: Runtime>(app: &AppHandle<R>) {
     let handle = app.clone();
     app.dialog()
         .message(format!("{version}\n\n{}\n{WEBSITE}", made_by(lang, name)))
-        .title("fMess")
+        .title("aMess")
         .buttons(MessageDialogButtons::OkCancelCustom(
             i18n::pick(lang, "Open GitHub", "Mở GitHub").into(),
             i18n::pick(lang, "Close", "Đóng").into(),

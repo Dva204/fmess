@@ -1,6 +1,6 @@
-"""fMess icon: a white f on the gradient of fmess.app's feature icons (pink to
-purple to blue, corner to corner), in Apple's rounded square, drawn per size:
-a shadow when large, a bigger f and less margin when small.
+"""aMess icon: a white geometric 'a' on a vibrant cyan-to-blue-to-violet gradient,
+in Apple's rounded square, drawn per size: a shadow when large, a bigger 'a'
+and less margin when small.
 
     python3 branding/icon.py OUT_DIR   # icon-16.svg ... icon-1024.svg
 
@@ -8,16 +8,13 @@ Render each SVG at its own size (Chrome headless keeps the transparency:
 --headless=new --force-device-scale-factor=1 --default-background-color=00000000
 --window-size=N,N --screenshot=icon-N.png), copy icon-1024.png to app-icon.png
 and run `npx tauri icon app-icon.png -o <dir>` for icon.ico and the Square*/Store
-logos, then replace icon.icns (iconutil -c icns on an .iconset of the per-size
-PNGs) and 32x32, 64x64, 128x128, 128x128@2x and icon.png (512) with the per-size
-renders; the site's favicons, icon-256/512 and mark.png (128) too, then og.png
-from og.html.
+logos, then replace 32x32, 64x64, 128x128, 128x128@2x and icon.png (512) with
+the per-size renders.
 
     python3 branding/icon.py --themes OUT_DIR   # zalo-256.svg ... teams-512.svg
 
 The icons the app shows while it runs with the Zalo, WhatsApp or Teams theme (see
-icon.rs): that app's own logo (brands/: Zalo's and WhatsApp's public domain on
-Wikimedia Commons, Teams' as Teams draws it) with fMess's icon as a badge in the
+icon.rs): that app's own logo (brands/) with aMess's icon as a badge in the
 corner, at 512 for the Dock and 256 for the window and tray. Render them as above
 into src-tauri/icons/themes/."""
 import math, pathlib, re, sys
@@ -32,32 +29,32 @@ def superellipse(cx, cy, w, h, n, steps=720):
 
 SQUIRCLE = superellipse(512, 512, 824, 824, 5.0)
 
-F_STEM = "M-21,154 V-18 C-21,-74 9,-100 61,-100 H90"
-F_BAR = "M-89,10 H51"
-# The gradient of the site's feature icons, top left to bottom right.
-INK = [("0", "#FF5FAE"), ("0.5", "#A65BFF"), ("1", "#4C9CFF")]
-INK_FROM, INK_TO = (180, 150), (850, 880)
+# Geometric single-story 'a': circular bowl + right vertical stem, optically centred.
+A_BOWL_CX, A_BOWL_CY, A_BOWL_R = 0, 0, 96
+A_STEM = "M96,-96 V96"
+# Classic Messenger radial gradient: vivid blue (bottom-left) -> purple -> hot pink -> coral (top-right).
+INK = [("0", "#0099FF"), ("0.61", "#A033FF"), ("0.93", "#FF5280"), ("1", "#FF7061")]
 
-def gradient(id_, a, b):
+def gradient(id_):
     stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in INK)
-    return f'<linearGradient id="{id_}" gradientUnits="userSpaceOnUse" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}">{stops}</linearGradient>'
+    return f'<radialGradient id="{id_}" gradientUnits="userSpaceOnUse" cx="220" cy="920" r="980">{stops}</radialGradient>'
 
 def svg(size):
     small = size <= 32
     square = superellipse(512, 512, 920, 920, 5.0) if small else SQUIRCLE
-    scale, stem, bar = (1.7, 66, 60) if small else (1.55, 62, 56)
+    scale, stroke = (1.68, 62) if small else (1.52, 56)
     shadow = "" if small else f'''<filter id="iconshadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="8" stdDeviation="{8 if size >= 256 else 5}" flood-color="#000" flood-opacity="0.3"/></filter>'''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 1024 1024">
 <defs>
-  {gradient("ink", INK_FROM, INK_TO)}
-  <radialGradient id="toplight" cx="0.5" cy="-0.1" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  {gradient("ink")}
+  <radialGradient id="toplight" cx="0.5" cy="-0.1" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
   <clipPath id="body"><path d="{square}"/></clipPath>
   {shadow}
 </defs>
 <g {'' if small else 'filter="url(#iconshadow)"'}><path d="{square}" fill="url(#ink)"/></g>
 <g clip-path="url(#body)"><rect width="1024" height="1024" fill="url(#toplight)"/></g>
-<g transform="translate(512,512) scale({scale})" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
-  <path d="{F_STEM}" stroke-width="{stem}"/><path d="{F_BAR}" stroke-width="{bar}"/>
+<g transform="translate(512,512) scale({scale})" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="{stroke}">
+  <circle cx="{A_BOWL_CX}" cy="{A_BOWL_CY}" r="{A_BOWL_R}"/><path d="{A_STEM}"/>
 </g>
 </svg>'''
 
