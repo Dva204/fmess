@@ -229,6 +229,43 @@
       </span>
       <span class="switch"><input type="checkbox" data-key="closeToTray"><span></span></span>
     </label>
+    <label class="row">
+      <span class="label"><span data-i18n="alwaysOnTop">Always on top</span>
+        <span class="hint" data-i18n="alwaysOnTopHint">Keep aMess floating above other windows.</span>
+      </span>
+      <span class="switch"><input type="checkbox" data-key="alwaysOnTop"><span></span></span>
+    </label>
+    <label class="row">
+      <span class="label"><span data-i18n="toggleShortcut">Global show/hide shortcut</span>
+        <span class="hint" data-i18n="toggleShortcutHint">Example: CmdOrCtrl+Shift+M. Leave blank to disable.</span>
+      </span>
+      <input type="text" data-key="toggleShortcut" placeholder="CmdOrCtrl+Shift+M" maxlength="40" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="row">
+      <span class="label"><span data-i18n="dndSchedule">Quiet hours (Do Not Disturb schedule)</span>
+        <span class="hint" data-i18n="dndScheduleHint">During quiet hours, notifications only update the badge (no sound or popup). Quick-toggle from the tray.</span>
+      </span>
+      <span class="switch"><input type="checkbox" id="dnd-enabled"><span></span></span>
+    </div>
+    <div class="row" id="dnd-details">
+      <span class="label">
+        <span data-i18n="dndHours">Quiet window &amp; days</span>
+        <span class="hint" id="dnd-days-row" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+          <label><input type="checkbox" data-dnd-day="0"> Mon</label>
+          <label><input type="checkbox" data-dnd-day="1"> Tue</label>
+          <label><input type="checkbox" data-dnd-day="2"> Wed</label>
+          <label><input type="checkbox" data-dnd-day="3"> Thu</label>
+          <label><input type="checkbox" data-dnd-day="4"> Fri</label>
+          <label><input type="checkbox" data-dnd-day="5"> Sat</label>
+          <label><input type="checkbox" data-dnd-day="6"> Sun</label>
+        </span>
+      </span>
+      <span class="actions">
+        <input type="time" id="dnd-start" value="22:00">
+        <span>–</span>
+        <input type="time" id="dnd-end" value="07:00">
+      </span>
+    </div>
     <div class="row">
       <span class="label"><span data-i18n="updates">Updates</span>
         <span class="hint"><span id="version"></span> <span data-i18n="updatesHint">You'll be told when a new version is out; check now if you'd rather not wait.</span></span>
@@ -448,6 +485,13 @@
     startHidden: 'Mở ở chế độ chạy nền',
     startHiddenHint: 'Khi tự mở lúc đăng nhập, aMess nằm ở <span data-tray></span> thay vì hiện cửa sổ.',
     closeToTray: 'Vẫn chạy khi đóng cửa sổ',
+    alwaysOnTop: 'Luôn nằm trên cùng',
+    alwaysOnTopHint: 'Giữ cửa sổ aMess nổi trên các cửa sổ khác.',
+    toggleShortcut: 'Phím tắt toàn cục ẩn/hiện',
+    toggleShortcutHint: 'Ví dụ: CmdOrCtrl+Shift+M. Để trống để tắt.',
+    dndSchedule: 'Lịch Không làm phiền (giờ im lặng)',
+    dndScheduleHint: 'Trong khung giờ này, thông báo chỉ cập nhật badge (không bật âm/popup). Có thể bật/tắt nhanh ở khay hệ thống.',
+    dndHours: 'Khung giờ & ngày trong tuần',
     closeToTrayHint: 'aMess nằm ở <span data-tray></span> nên vẫn nhận được tin nhắn.',
     updates: 'Cập nhật',
     updatesHint: 'Có bản mới sẽ tự báo, không muốn chờ thì bấm kiểm tra ngay.',
@@ -529,6 +573,7 @@
   translate();
 
   function render(view) {
+    renderDnd(view.dnd);
     current = view;
     if (view.lang !== lang) {
       lang = view.lang;
@@ -698,6 +743,17 @@
       if (key === 'launchAtLogin') continue;
       settings[key] = value;
     }
+    const parseTime = (val, fallback) => {
+      const m = /^(\d{2}):(\d{2})$/.exec(val || '');
+      return m ? Number(m[1]) * 60 + Number(m[2]) : fallback;
+    };
+    settings.dnd = {
+      ...(current.dnd || {}),
+      enabled: document.getElementById('dnd-enabled').checked,
+      startMinute: parseTime(document.getElementById('dnd-start').value, 22 * 60),
+      endMinute: parseTime(document.getElementById('dnd-end').value, 7 * 60),
+      days: [...document.querySelectorAll('[data-dnd-day]')].map((el) => el.checked),
+    };
     const wantsLaunchAtLogin = document.querySelector('[data-key="launchAtLogin"]').checked;
     try {
       render(await invoke('update_settings', { settings, launchAtLogin: wantsLaunchAtLogin }));
@@ -709,6 +765,19 @@
   }
 
   for (const input of inputs) input.addEventListener('change', save);
+  const fmtTime = (mins) => `${String(Math.floor((mins || 0) / 60) % 24).padStart(2, '0')}:${String((mins || 0) % 60).padStart(2, '0')}`;
+  const renderDnd = (dnd) => {
+    if (!dnd) return;
+    document.getElementById('dnd-enabled').checked = Boolean(dnd.enabled);
+    document.getElementById('dnd-start').value = fmtTime(dnd.startMinute);
+    document.getElementById('dnd-end').value = fmtTime(dnd.endMinute);
+    document.querySelectorAll('[data-dnd-day]').forEach((el, idx) => {
+      el.checked = Boolean(dnd.days && dnd.days[idx]);
+    });
+  };
+  for (const el of [document.getElementById('dnd-enabled'), document.getElementById('dnd-start'), document.getElementById('dnd-end'), ...document.querySelectorAll('[data-dnd-day]')]) {
+    el.addEventListener('change', save);
+  }
 
   // Font: Usual, the fonts added from files, then the fonts this computer
   // has. The system lists some names CSS doesn't know (its hidden fonts), so

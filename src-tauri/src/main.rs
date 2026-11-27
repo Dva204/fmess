@@ -3,6 +3,7 @@
 
 mod about;
 mod badge;
+mod dnd;
 mod downloads;
 mod features;
 mod fonts;
@@ -21,6 +22,7 @@ mod update;
 mod webview;
 #[cfg(windows)]
 mod webview2;
+mod window_tools;
 
 use tauri::{AppHandle, Manager, Runtime, WindowEvent};
 use tauri_plugin_window_state::StateFlags;
@@ -62,6 +64,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             notify::notify,
             notify::clear_notifications,
@@ -102,6 +105,7 @@ fn main() {
             notify::register_app_id(handle, settings.app_name());
             handle.set_theme(settings::messenger_theme(settings.messenger_dark_mode.as_deref()));
             webview::create_main_window(handle, &settings)?;
+            window_tools::init(handle, &settings);
             menu::install(handle)?;
             icon::apply(handle);
             notify::route_clicks(handle)?;

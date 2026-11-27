@@ -53,7 +53,7 @@ pub async fn notify<R: Runtime>(
         sound.unwrap_or(false)
     );
     let settings = settings::current(&app);
-    if !settings.notifications {
+    if !settings.notifications || settings.dnd.is_quiet_now() {
         return Ok(());
     }
     // What a notification says when it may not show the sender and message.

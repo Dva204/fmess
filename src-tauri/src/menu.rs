@@ -32,6 +32,7 @@ const ABOUT: &str = "about";
 const CHECK_FOR_UPDATES: &str = "check-for-updates";
 const QUIT: &str = "quit";
 const TOGGLE_FULLSCREEN: &str = "toggle-fullscreen";
+const TOGGLE_DND: &str = "toggle-dnd";
 
 pub fn install<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     let lang = i18n::current(app);
@@ -76,13 +77,28 @@ pub fn apply_language<R: Runtime>(app: &AppHandle<R>, lang: Lang) -> tauri::Resu
     Ok(())
 }
 
+pub fn refresh_tray<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
+    let lang = i18n::current(app);
+    if let Some(tray) = app.tray_by_id(TRAY) {
+        tray.set_menu(Some(tray_menu(app, lang)?))?;
+    }
+    Ok(())
+}
+
 fn tray_menu<R: Runtime>(app: &AppHandle<R>, lang: Lang) -> tauri::Result<Menu<R>> {
     let t = |en, vi| pick(lang, en, vi);
+    let dnd_on = settings::current(app).dnd.manual_override;
+    let dnd_label = if dnd_on {
+        t("Do Not Disturb: On", "Không làm phiền: Đang bật")
+    } else {
+        t("Do Not Disturb: Off", "Không làm phiền: Đang tắt")
+    };
     Menu::with_items(
         app,
         &[
             &MenuItem::with_id(app, SHOW, t("Show aMess", "Mở aMess"), true, None::<&str>)?,
             &MenuItem::with_id(app, MESSAGES, t("Open Chats", "Mở đoạn chat"), true, None::<&str>)?,
+            &MenuItem::with_id(app, TOGGLE_DND, dnd_label, true, None::<&str>)?,
             &MenuItem::with_id(app, RELOAD, t("Reload", "Tải lại"), true, None::<&str>)?,
             &MenuItem::with_id(app, SETTINGS, t("Settings…", "Cài đặt…"), true, None::<&str>)?,
             &MenuItem::with_id(app, CHECK_FOR_UPDATES, t("Check for Updates…", "Kiểm tra cập nhật…"), true, None::<&str>)?,
@@ -259,6 +275,9 @@ fn run<R: Runtime>(app: &AppHandle<R>, id: &str) {
     let window = app.get_webview_window(MAIN_WINDOW);
     match id {
         SHOW => show_main_window(app),
+        TOGGLE_DND => {
+            settings::toggle_dnd_override(app);
+        }
         MESSAGES => {
             show_main_window(app);
             if let Some(window) = window {

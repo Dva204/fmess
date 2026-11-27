@@ -10,10 +10,11 @@ use tauri_plugin_autostart::ManagerExt;
 
 use crate::{
     badge,
+    dnd::DndSchedule,
     i18n::{self, pick, Lang},
     icon, menu, notify, themes,
     webview::{self, SETTINGS_WINDOW},
-    MAIN_WINDOW,
+    window_tools, MAIN_WINDOW,
 };
 
 /// fMess's own preferences. Account settings (active status, sounds, dark
@@ -59,6 +60,12 @@ pub struct Settings {
     pub pane_widths: PaneWidths,
     /// fMess's own language, "en" or "vi"; none follows the system (i18n.rs).
     pub language: Option<String>,
+    /// Keep the main window floating above other windows (Free).
+    pub always_on_top: bool,
+    /// Global shortcut to show/hide the window, e.g. "CmdOrCtrl+Shift+M" (Free).
+    pub toggle_shortcut: Option<String>,
+    /// Basic Do Not Disturb schedule by weekday & time (Free).
+    pub dnd: DndSchedule,
 }
 
 /// In CSS pixels. Set by the page (set_pane_widths), not the Settings window.
@@ -93,6 +100,9 @@ impl Default for Settings {
             custom_icon: false,
             pane_widths: PaneWidths::default(),
             language: None,
+            always_on_top: false,
+            toggle_shortcut: None,
+            dnd: DndSchedule::default(),
         }
     }
 }
@@ -190,6 +200,15 @@ pub fn update_settings<R: Runtime>(
     }
     if settings.app_name() != previous.app_name() {
         apply_app_name(&app, settings.app_name());
+    }
+    if settings.always_on_top != previous.always_on_top {
+        window_tools::apply_always_on_top(&app, settings.always_on_top);
+    }
+    if settings.toggle_shortcut != previous.toggle_shortcut {
+        window_tools::apply_global_shortcut(&app, settings.toggle_shortcut.as_deref())?;
+    }
+    if settings.dnd.manual_override != previous.dnd.manual_override {
+        let _ = menu::refresh_tray(&app);
     }
     let lang = Lang::from_setting(settings.language.as_deref());
     let language_changed = lang != Lang::from_setting(previous.language.as_deref());
@@ -359,6 +378,15 @@ pub fn broadcast_page_settings<R: Runtime>(app: &AppHandle<R>) {
             let _ = window.eval(&script);
         }
     }
+}
+
+/// Quick-toggles manual Do Not Disturb from the system tray menu.
+pub fn toggle_dnd_override<R: Runtime>(app: &AppHandle<R>) -> bool {
+    let next = change(app, |s| s.dnd.manual_override = !s.dnd.manual_override)
+        .map(|s| s.dnd.manual_override)
+        .unwrap_or(false);
+    let _ = menu::refresh_tray(app);
+    next
 }
 
 /// Goes back to Messenger's own look (the theme was removed).
