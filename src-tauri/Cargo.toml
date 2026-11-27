@@ -1,7 +1,7 @@
 [package]
 name = "amess"
 version = "0.1.0"
-description = "Unofficial desktop client for Messenger on the web"
+description = "Lightweight desktop chat client with productivity tools (forked from fMess)"
 authors = ["Đỗ Văn An <andovan388@gmail.com>", "toanbku"]
 license = "MIT"
 edition = "2021"
@@ -30,6 +30,12 @@ sys-locale = "0.3"
 # Settings › Font: the fonts the system has, and the names in a font file.
 fontdb = "0.24"
 ttf-parser = "0.25"
+# Offline Ed25519 Pro license verification, PIN hashing, DND schedule, global shortcut.
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+tauri-plugin-global-shortcut = "2"
 
 [features]
 # Live checks only (tests/app/live-check.sh): lets a debug build's page go

@@ -174,6 +174,27 @@
 </style>
 </head>
 <body>
+  <h2 data-i18n="plan">Plan</h2>
+  <div class="group" id="plan-group">
+    <div class="row">
+      <span class="label">
+        <span><span data-i18n="currentPlan">Current plan</span>: <strong id="plan-badge">Free</strong></span>
+        <span class="hint" id="plan-hint" data-i18n="planHint">Offline Ed25519 license verification. No server or analytics.</span>
+      </span>
+      <button type="button" id="deactivate-license" data-i18n="deactivate" hidden>Deactivate</button>
+    </div>
+    <div class="row" id="license-input-row">
+      <span class="label">
+        <span data-i18n="licenseKey">Pro license key</span>
+        <span class="hint" data-i18n="licenseKeyHint">Paste your AMESS-PRO-... key to unlock Pro features offline.</span>
+      </span>
+      <span class="actions">
+        <input type="text" id="license-key-input" placeholder="AMESS-PRO-..." spellcheck="false" autocomplete="off">
+        <button type="button" id="activate-license" data-i18n="activate">Activate</button>
+      </span>
+    </div>
+  </div>
+
   <h2 data-i18n="general">General</h2>
   <div class="group">
     <label class="row">
@@ -384,6 +405,16 @@
     </div>
   </section>
 
+  <h2 data-i18n="licensesHeading">About &amp; Open-source licenses</h2>
+  <div class="group">
+    <div class="row">
+      <span class="label">
+        <span>aMess (MIT License)</span>
+        <span class="hint" data-i18n="licensesBody">Forked from fMess (MIT License, © fMess contributors). Built with Tauri, Rust, cssparser, fontdb, ed25519-dalek, and open-source libraries. aMess is not affiliated with Meta.</span>
+      </span>
+    </div>
+  </div>
+
   <p id="error" role="alert"></p>
 
 <script>
@@ -398,6 +429,15 @@
   // a data-i18n key (data-i18n-label: its aria-label); a key missing here
   // keeps the English. What the script writes itself comes from say().
   const VI = {
+    plan: 'Gói dịch vụ',
+    currentPlan: 'Gói hiện tại',
+    planHint: 'Xác minh khóa Ed25519 hoàn toàn ngoại tuyến. Không máy chủ, không theo dõi.',
+    licenseKey: 'Khóa giấy phép Pro',
+    licenseKeyHint: 'Dán khóa AMESS-PRO-... để mở khóa các tính năng Pro ngoại tuyến.',
+    activate: 'Kích hoạt',
+    deactivate: 'Hủy kích hoạt',
+    licensesHeading: 'Giới thiệu & Giấy phép mã nguồn mở',
+    licensesBody: 'Phát triển từ fMess (giấy phép MIT, © fMess contributors). Xây dựng bằng Tauri, Rust, cssparser, fontdb, ed25519-dalek và các thư viện mã nguồn mở. aMess không liên kết với Meta.',
     general: 'Chung',
     language: 'Ngôn ngữ',
     languageHint: 'Menu và cửa sổ của aMess. Messenger theo ngôn ngữ tài khoản Facebook.',
@@ -783,6 +823,42 @@
   document.getElementById('check-updates').addEventListener('click', () => {
     invoke('check_for_updates').catch(showError);
   });
+  const renderPlan = (plan) => {
+    const isPro = plan && plan.tier === 'pro';
+    document.getElementById('plan-badge').textContent = isPro ? 'Pro' : 'Free';
+    document.getElementById('deactivate-license').hidden = !isPro;
+    document.getElementById('license-input-row').hidden = isPro;
+    const hint = document.getElementById('plan-hint');
+    if (isPro && plan.licensedTo) {
+      hint.textContent = say(`Licensed to ${plan.licensedTo} (verified offline).`, `Cấp phép cho ${plan.licensedTo} (xác minh ngoại tuyến).`);
+    } else {
+      hint.textContent = say('Offline Ed25519 license verification. No server or analytics.', 'Xác minh khóa Ed25519 hoàn toàn ngoại tuyến. Không máy chủ, không theo dõi.');
+    }
+    window.__amessPlan = plan;
+  };
+  document.getElementById('activate-license').addEventListener('click', async () => {
+    const input = document.getElementById('license-key-input');
+    const key = input.value.trim();
+    if (!key) return;
+    errorBox.textContent = '';
+    try {
+      const plan = await invoke('activate_license', { key });
+      input.value = '';
+      renderPlan(plan);
+    } catch (err) {
+      showError(err);
+    }
+  });
+  document.getElementById('deactivate-license').addEventListener('click', async () => {
+    errorBox.textContent = '';
+    try {
+      const plan = await invoke('deactivate_license');
+      renderPlan(plan);
+    } catch (err) {
+      showError(err);
+    }
+  });
+  invoke('get_plan_status').then(renderPlan, () => {});
   invoke('plugin:app|version').then((version) => {
     document.getElementById('version').textContent = `aMess ${version}.`;
   }, () => {});

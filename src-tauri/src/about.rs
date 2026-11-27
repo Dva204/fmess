@@ -66,8 +66,13 @@ pub fn show<R: Runtime>(app: &AppHandle<R>) {
     };
     let (name, _) = AUTHOR;
     let handle = app.clone();
+    let licenses = i18n::pick(
+        lang,
+        "Forked from fMess (MIT License, © fMess contributors).\nBuilt with Tauri, Rust, cssparser, fontdb, and open-source crates.\n\naMess is not affiliated with Meta.",
+        "Phát triển từ mã nguồn mở fMess (giấy phép MIT, © fMess contributors).\nXây dựng bằng Tauri, Rust, cssparser, fontdb và các thư viện mã nguồn mở.\n\naMess không liên kết với Meta.",
+    );
     app.dialog()
-        .message(format!("{version}\n\n{}\n{WEBSITE}", made_by(lang, name)))
+        .message(format!("{version}\n\n{}\n{WEBSITE}\n\n{licenses}", made_by(lang, name)))
         .title("aMess")
         .buttons(MessageDialogButtons::OkCancelCustom(
             i18n::pick(lang, "Open GitHub", "Mở GitHub").into(),

@@ -20,6 +20,10 @@
     "allow-choose-app-icon",
     "allow-reset-app-icon",
     "allow-check-for-updates",
+    "allow-get-plan-status",
+    "allow-activate-license",
+    "allow-deactivate-license",
+    "allow-check-feature",
     "core:app:allow-version"
   ]
 }

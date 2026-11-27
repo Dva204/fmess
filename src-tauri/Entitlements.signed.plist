@@ -9,9 +9,9 @@
   <!-- Communication Notifications (the sender's picture in notifications),
        granted by the provisioning profile in signing/. -->
   <key>com.apple.application-identifier</key>
-  <string>8A73ZAHQBD.io.github.toanbku.fmess</string>
+  <string>YOUR_TEAM_ID.io.github.dva204.amess</string>
   <key>com.apple.developer.team-identifier</key>
-  <string>8A73ZAHQBD</string>
+  <string>YOUR_TEAM_ID</string>
   <key>com.apple.developer.usernotifications.communication</key>
   <true/>
 </dict>

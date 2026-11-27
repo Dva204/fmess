@@ -101,8 +101,12 @@
   };
   applyFont(settings.font, settings.fontFaces);
 
-  // Called by fMess after every page load and when its settings change.
+  // Single JS gate for Free/Pro features (mirrored from Rust features::feature_map).
+  window.__amessHasFeature = (name) => Boolean(settings.features && settings.features[name]);
+
+  // Called by aMess after every page load and when its settings change.
   window.__fmessApplySettings = (next) => {
+    if (next.features) settings.features = next.features;
     privacy.blockTyping = Boolean(next.blockTyping);
     language = next.lang;
     setHideAvatars(Boolean(next.hideAvatars));

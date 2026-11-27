@@ -1,7 +1,7 @@
 name: Windows test build
 
 # A Windows build of a branch, to try a change before it is released: the
-# installer and fmess.exe (runs without installing), kept as this run's
+# installer and amess.exe (runs without installing), kept as this run's
 # artifact for 14 days. No release and no update files, so no signing key.
 # It runs when a pull request has the "test build" label (and again on each
 # push while it has it), or by hand: Actions → Windows test build → Run
@@ -32,10 +32,10 @@ jobs:
         run: |
           mkdir out
           cp src-tauri/target/release/bundle/nsis/*-setup.exe out/
-          cp src-tauri/target/release/fmess.exe out/fmess.exe
+          cp src-tauri/target/release/amess.exe out/amess.exe
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: fmess-windows-${{ github.event.pull_request.number && format('pr{0}', github.event.pull_request.number) || github.ref_name }}
+          name: amess-windows-${{ github.event.pull_request.number && format('pr{0}', github.event.pull_request.number) || github.ref_name }}
           path: out/
           retention-days: 14

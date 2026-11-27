@@ -1,25 +1,22 @@
-// fmess.app: the page's languages, and Google Analytics when it has an ID.
-
-// Google Analytics 4: the fmess.app property (account fMess). Without an ID
-// nothing is loaded or sent.
-const GA_ID = 'G-9JEGSLHZXT';
+// aMess site: language switching and release links (no analytics/telemetry).
+const GA_ID = '';
 
 // English is in the page itself. Each translation replaces the HTML of the
 // element with that data-i18n key; a key missing here keeps the English.
 const TRANSLATIONS = {
   vi: {
-    title: "fMess - Ứng dụng Messenger cho máy tính",
-    description: "Messenger.com đã chính thức bị khai tử. fMess mang trải nghiệm Messenger trở lại máy tính với ứng dụng gọn nhẹ cho macOS, Windows và Linux. Miễn phí, mã nguồn mở.",
+    title: "aMess - Ứng dụng Messenger cho máy tính",
+    description: "Messenger.com đã chính thức bị khai tử. aMess mang trải nghiệm Messenger trở lại máy tính với ứng dụng gọn nhẹ cho macOS, Windows và Linux. Miễn phí, mã nguồn mở.",
     nav_features: "Tính năng",
     nav_notifications: "Thông báo",
     nav_shortcuts: "Phím tắt",
     nav_compare: "So sánh",
     nav_faq: "Hỏi đáp",
     nav_download: "Tải về",
-    eyebrow: "Meta đã khai tử Messenger cho máy tính. <b>fMess hồi sinh nó.</b>",
+    eyebrow: "Meta đã khai tử Messenger cho máy tính. <b>aMess hồi sinh nó.</b>",
     hero_title: "Messenger<br><span class=\"ink-text\">đã trở&nbsp;lại trên máy&nbsp;tính.</span>",
     hero_lead: "Ứng dụng native gọn nhẹ cho macOS, Windows và Linux: thông báo đầy đủ, gọi thoại/video, phím tắt quen thuộc.",
-    download_hero: "Tải fMess",
+    download_hero: "Tải aMess",
     download_mac: "Tải cho Mac",
     download_windows: "Tải cho Windows",
     download_linux: "Tải cho Linux",
@@ -27,10 +24,10 @@ const TRANSLATIONS = {
     meta_free: "Miễn phí, mã nguồn mở",
     meta_platforms: "macOS, Windows, Linux",
     meta_small: "Dung lượng chỉ vài MB",
-    shot_messenger: "fMess trên Mac: danh sách chat và một đoạn chat, giao diện Messenger gốc",
-    shot_zalo: "Cùng đoạn chat đó với theme Zalo của fMess",
-    shot_whatsapp: "Cùng đoạn chat đó với theme WhatsApp của fMess",
-    shot_teams: "Cùng đoạn chat đó với theme Teams của fMess",
+    shot_messenger: "aMess trên Mac: danh sách chat và một đoạn chat, giao diện Messenger gốc",
+    shot_zalo: "Cùng đoạn chat đó với theme Zalo của aMess",
+    shot_whatsapp: "Cùng đoạn chat đó với theme WhatsApp của aMess",
+    shot_teams: "Cùng đoạn chat đó với theme Teams của aMess",
     themes_label: "Giao diện",
     theme_toggle: "Chế độ tối",
     shot_title: "Dùng Zalo, WhatsApp, Teams để chat Messenger, tại sao không?",
@@ -46,7 +43,7 @@ const TRANSLATIONS = {
     mock_b1: "Vẫn xài laptop mới hả?",
     mock_b2: "Ừ, Messenger cũng về lại trên đó rồi nè 🎉",
     mock_b3: "Ủa, tưởng app bị khai tử rồi mà",
-    mock_b4: "Đúng rồi. Đây là fMess. Thông báo, gọi điện, đủ hết.",
+    mock_b4: "Đúng rồi. Đây là aMess. Thông báo, gọi điện, đủ hết.",
     time_now: "bây giờ",
     time_1m: "1 phút trước",
     time_2m: "2 phút trước",
@@ -89,7 +86,7 @@ const TRANSLATIONS = {
     key5: "Về danh sách chat",
     key6: "Phóng to / thu nhỏ / mặc định",
     key7: "Cài đặt",
-    download_title: "Tải fMess. <span class=\"ink-text\">Hoàn toàn miễn phí.</span>",
+    download_title: "Tải aMess. <span class=\"ink-text\">Hoàn toàn miễn phí.</span>",
     mac_text: "macOS 12 trở lên",
     windows_text: "Windows 10 và 11",
     windows_button: "Tải cho Windows",
@@ -103,9 +100,9 @@ const TRANSLATIONS = {
     intel_link: "Mac dùng chip Intel? Tải bản này.",
     all_files: "Tất cả file và ghi chú phát hành",
     latest_version: "Phiên bản mới nhất: {version}",
-    windows_note: "Windows báo “Windows protected your PC”? Bấm <b>More info</b> rồi <b>Run anyway</b>. fMess chưa được ký số cho Windows.",
-    mac_note: "macOS không cho mở fMess? Vào <b>System Settings → Privacy &amp; Security</b> rồi bấm <b>Open Anyway</b>.",
-    cmp_title: "fMess <span class=\"ink-text\">so với app khác.</span>",
+    windows_note: "Windows báo “Windows protected your PC”? Bấm <b>More info</b> rồi <b>Run anyway</b>. aMess chưa được ký số cho Windows.",
+    mac_note: "macOS không cho mở aMess? Vào <b>System Settings → Privacy &amp; Security</b> rồi bấm <b>Open Anyway</b>.",
+    cmp_title: "aMess <span class=\"ink-text\">so với app khác.</span>",
     cmp_lead: "Các cách dùng Messenger trên máy tính, tính đến tháng 11/2026.",
     cmp_tab: "Mở trong trình duyệt",
     cmp_for: "Làm cho",
@@ -133,24 +130,24 @@ const TRANSLATIONS = {
     cmp_sep: "Tháng 9/2026",
     cmp_sep2: "Tháng 9/2026",
     cmp_jan: "Tháng 1/2026, trước khi messenger.com đóng cửa",
-    cmp_why: "<b>Vì sao mã nguồn mở quan trọng ở đây.</b> App Messenger nào cũng giữ phiên đăng nhập Facebook của bạn và thấy mọi tin nhắn bạn gửi, nhận. Mã nguồn của fMess công khai, nên bạn hay bất kỳ ai cũng kiểm tra được app làm gì với chúng, và tự build lấy. Với app đóng mã nguồn, bạn chỉ có thể tin lời nhà phát triển.",
-    cmp_also: "<b>fMess còn có:</b> thông báo kèm ảnh người gửi và trả lời nhanh, gọi điện trong chat mã hoá (macOS), giao diện Zalo, WhatsApp và Teams, ẩn ảnh đại diện, kéo thả file vào chat, kéo đổi độ rộng các khung, và phím tắt như app cũ.",
+    cmp_why: "<b>Vì sao mã nguồn mở quan trọng ở đây.</b> App Messenger nào cũng giữ phiên đăng nhập Facebook của bạn và thấy mọi tin nhắn bạn gửi, nhận. Mã nguồn của aMess công khai, nên bạn hay bất kỳ ai cũng kiểm tra được app làm gì với chúng, và tự build lấy. Với app đóng mã nguồn, bạn chỉ có thể tin lời nhà phát triển.",
+    cmp_also: "<b>aMess còn có:</b> thông báo kèm ảnh người gửi và trả lời nhanh, gọi điện trong chat mã hoá (macOS), giao diện Zalo, WhatsApp và Teams, ẩn ảnh đại diện, kéo thả file vào chat, kéo đổi độ rộng các khung, và phím tắt như app cũ.",
     cmp_note: "Lấy từ trang GitHub của từng dự án và bản tải về mới nhất cho Mac (Apple silicon), kiểm tra ngày 1/11/2026. Chữ ký theo kết quả kiểm tra của chính macOS (spctl).",
     faq_title: "Hỏi đáp",
-    q1: "fMess có phải sản phẩm của Meta?",
-    a1: "Không. fMess là dự án mã nguồn mở độc lập, hiển thị facebook.com/messages trong một cửa sổ riêng.",
+    q1: "aMess có phải sản phẩm của Meta?",
+    a1: "Không. aMess là dự án mã nguồn mở độc lập, hiển thị facebook.com/messages trong một cửa sổ riêng.",
     q2: "Sao không dùng Messenger.com?",
     a2: "Meta đã chính thức khai tử Messenger.com từ tháng 4/2026, toàn bộ đoạn chat được chuyển về facebook.com.",
     q3: "Đăng nhập có an toàn?",
-    a3: "Bạn đăng nhập trực tiếp trên trang của Facebook. fMess không lưu mật khẩu và không có máy chủ riêng.",
+    a3: "Bạn đăng nhập trực tiếp trên trang của Facebook. aMess không lưu mật khẩu và không có máy chủ riêng.",
     q5: "Windows báo không tìm thấy WebView2 Runtime?",
-    a5: "fMess dùng WebView2, thành phần của Windows để hiện trang web trong app. Windows 10 và 11 có sẵn, nhưng vài bản Windows rút gọn đã gỡ mất. Bạn cài lại từ <a href=\"https://developer.microsoft.com/microsoft-edge/webview2\">trang WebView2 của Microsoft</a> (bản Evergreen) rồi mở lại fMess.",
+    a5: "aMess dùng WebView2, thành phần của Windows để hiện trang web trong app. Windows 10 và 11 có sẵn, nhưng vài bản Windows rút gọn đã gỡ mất. Bạn cài lại từ <a href=\"https://developer.microsoft.com/microsoft-edge/webview2\">trang WebView2 của Microsoft</a> (bản Evergreen) rồi mở lại aMess.",
     q6: "Máy công ty không cho cài phần mềm?",
-    a6: "Trên Windows, dùng <a href=\"https://github.com/toanbku/fmess/releases/latest/download/fMess-windows-portable.exe\">bản fMess portable</a>: một file .exe chạy luôn, không cần cài, không cần quyền admin. Để đâu cũng được, trong Downloads hay USB, mở lên là dùng. Khi có bản mới, fMess mở link tải; bạn dùng file mới thay cho file cũ. Trên Mac, app trong file .dmg cũng chạy được từ bất kỳ thư mục nào.",
+    a6: "Trên Windows, dùng <a href=\"https://github.com/Dva204/fmess/releases/latest/download/aMess-windows-portable.exe\">bản aMess portable</a>: một file .exe chạy luôn, không cần cài, không cần quyền admin. Để đâu cũng được, trong Downloads hay USB, mở lên là dùng. Khi có bản mới, aMess mở link tải; bạn dùng file mới thay cho file cũ. Trên Mac, app trong file .dmg cũng chạy được từ bất kỳ thư mục nào.",
     q4: "Có hỗ trợ chat mã hoá đầu cuối?",
     a4: "Có. Hỗ trợ đầy đủ tin nhắn, cuộc gọi (macOS), ảnh và tin nhắn thoại.",
-    footer_copy: "© 2026 fMess contributors · <a href=\"https://github.com/toanbku/fmess\">GitHub</a> · Giấy phép MIT",
-    footer_legal: "fMess không liên kết với, không được bảo trợ hay tài trợ bởi Meta Platforms, Inc. Messenger và Facebook là nhãn hiệu của Meta Platforms, Inc.",
+    footer_copy: "© 2026 aMess contributors · <a href=\"https://github.com/Dva204/fmess\">GitHub</a> · Giấy phép MIT",
+    footer_legal: "aMess không liên kết với, không được bảo trợ hay tài trợ bởi Meta Platforms, Inc. Messenger và Facebook là nhãn hiệu của Meta Platforms, Inc.",
   },
 };
 const ENGLISH = {
@@ -162,11 +159,11 @@ const ENGLISH = {
 
 // Installers under stable names (the release workflow attaches them), so these
 // links always fetch the newest version.
-const LATEST = 'https://github.com/toanbku/fmess/releases/latest/download/';
+const LATEST = 'https://github.com/Dva204/fmess/releases/latest/download/';
 const HERO_DOWNLOAD = {
-  mac: 'fMess-mac-apple-silicon.dmg',
-  windows: 'fMess-windows-setup.exe',
-  linux: 'fMess-linux.AppImage',
+  mac: 'aMess-mac-apple-silicon.dmg',
+  windows: 'aMess-windows-setup.exe',
+  linux: 'aMess-linux.AppImage',
 };
 
 const LANGUAGE_KEY = 'fmess.language';
@@ -250,7 +247,7 @@ if (heroLink && HERO_DOWNLOAD[system]) {
 }
 setLanguage(chosenLanguage());
 // The newest version's number, from GitHub; the links work without it.
-fetch('https://api.github.com/repos/toanbku/fmess/releases/latest')
+fetch('https://api.github.com/repos/Dva204/fmess/releases/latest')
   .then((response) => (response.ok ? response.json() : null))
   .then((release) => {
     latestVersion = release?.tag_name?.replace(/^v/, '') ?? null;

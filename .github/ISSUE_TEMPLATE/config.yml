@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: fMess website / Trang fMess
-    url: https://fmess.app
-    about: Downloads and what fMess can do / Tải về và các tính năng của fMess
+  - name: aMess repository / Kho mã nguồn aMess
+    url: https://github.com/Dva204/fmess
+    about: Downloads and documentation for aMess / Tải về và tài liệu của aMess

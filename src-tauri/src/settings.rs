@@ -339,6 +339,8 @@ pub fn page_settings<R: Runtime>(app: &AppHandle<R>, settings: &Settings) -> Str
         "paneWidths": settings.pane_widths,
         // For the notifications the page writes itself.
         "lang": Lang::from_setting(settings.language.as_deref()),
+        // Single feature-flag map for Free/Pro gating in the page script.
+        "features": crate::features::feature_map(app),
     })
     .to_string()
 }
@@ -346,6 +348,17 @@ pub fn page_settings<R: Runtime>(app: &AppHandle<R>, settings: &Settings) -> Str
 /// Hands the current settings to the loaded page.
 pub fn page_settings_script<R: Runtime>(app: &AppHandle<R>, settings: &Settings) -> String {
     format!("window.__fmessApplySettings?.({});", page_settings(app, settings))
+}
+
+/// Re-pushes settings + feature flags to all open chat webviews (e.g. after license change).
+pub fn broadcast_page_settings<R: Runtime>(app: &AppHandle<R>) {
+    let settings = current(app);
+    let script = page_settings_script(app, &settings);
+    for (label, window) in app.webview_windows() {
+        if label != SETTINGS_WINDOW {
+            let _ = window.eval(&script);
+        }
+    }
 }
 
 /// Goes back to Messenger's own look (the theme was removed).

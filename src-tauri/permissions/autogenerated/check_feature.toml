@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-check-feature"
+description = "Enables the check_feature command without any pre-configured scope."
+commands.allow = ["check_feature"]
+
+[[permission]]
+identifier = "deny-check-feature"
+description = "Denies the check_feature command without any pre-configured scope."
+commands.deny = ["check_feature"]

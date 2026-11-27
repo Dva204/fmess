@@ -104,7 +104,7 @@ jobs:
           if [ -n "${{ matrix.target }}" ]; then args="$args --target ${{ matrix.target }}"; fi
           if [ "$RUNNER_OS" = "macOS" ] && [ -n "$PROFILE" ] && [ -n "$CERTIFICATE" ]; then
             mkdir -p src-tauri/signing
-            echo "$PROFILE" | base64 --decode > src-tauri/signing/fMess_Developer_ID.provisionprofile
+            echo "$PROFILE" | base64 --decode > src-tauri/signing/aMess_Developer_ID.provisionprofile
             args="$args --config src-tauri/tauri.signed.conf.json"
             {
               echo "APPLE_CERTIFICATE=$CERTIFICATE"

@@ -24,6 +24,7 @@
     "notification:allow-is-permission-granted",
     "allow-show-download",
     "allow-restart-for-stuck-chats",
+    "allow-check-feature",
     "core:window:allow-start-dragging",
     "core:window:allow-internal-toggle-maximize"
   ]

@@ -49,6 +49,10 @@ fn main() {
                 "show_download",
                 "check_for_updates",
                 "restart_for_stuck_chats",
+                "get_plan_status",
+                "activate_license",
+                "deactivate_license",
+                "check_feature",
             ])),
     )
     .expect("failed to run tauri-build");

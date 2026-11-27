@@ -4,9 +4,11 @@
 mod about;
 mod badge;
 mod downloads;
+mod features;
 mod fonts;
 mod i18n;
 mod icon;
+mod license;
 mod links;
 mod menu;
 mod notify;
@@ -86,10 +88,15 @@ fn main() {
             menu::show_account_menu,
             menu::menu_shortcut,
             recover::restart_for_stuck_chats,
+            license::get_plan_status,
+            license::activate_license,
+            license::deactivate_license,
+            features::check_feature,
         ])
         .on_menu_event(menu::handle)
         .setup(|app| {
             let handle = app.handle();
+            license::init(handle);
             let settings = settings::init(handle);
             #[cfg(windows)]
             notify::register_app_id(handle, settings.app_name());

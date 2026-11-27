@@ -1,5 +1,5 @@
 name: Bug report / Báo lỗi
-description: Something in fMess doesn't work / Có gì đó trong fMess không chạy đúng
+description: Something in aMess doesn't work / Có gì đó trong aMess không chạy đúng
 labels: [bug]
 body:
   - type: markdown
@@ -11,10 +11,10 @@ body:
   - type: input
     id: version
     attributes:
-      label: fMess version / Phiên bản fMess
+      label: aMess version / Phiên bản aMess
       description: |
-        In Settings, under Updates, or in About fMess (macOS: the fMess menu; Windows and Linux: the menu of fMess's icon in the tray).
-        Xem trong Cài đặt, mục Cập nhật, hoặc Giới thiệu về fMess (macOS: menu fMess; Windows và Linux: menu của icon fMess ở khay hệ thống).
+        In Settings, under Updates, or in About aMess (macOS: the aMess menu; Windows and Linux: the menu of aMess's icon in the tray).
+        Xem trong Cài đặt, mục Cập nhật, hoặc Giới thiệu về aMess (macOS: menu aMess; Windows và Linux: menu của icon aMess ở khay hệ thống).
       placeholder: "0.1.29"
     validations:
       required: true
@@ -37,8 +37,8 @@ body:
     attributes:
       label: OS version / Phiên bản hệ điều hành
       description: |
-        On Linux, also the distribution and how you installed fMess (.deb, .rpm, AppImage).
-        Trên Linux, ghi thêm bản phân phối và cách cài fMess (.deb, .rpm, AppImage).
+        On Linux, also the distribution and how you installed aMess (.deb, .rpm, AppImage).
+        Trên Linux, ghi thêm bản phân phối và cách cài aMess (.deb, .rpm, AppImage).
       placeholder: "macOS 15.6 / Windows 11 24H2 / Ubuntu 24.04, .deb"
     validations:
       required: true
@@ -101,7 +101,7 @@ body:
         Ở facebook.com/messages trên Chrome hay Safari. Nếu ở đó cũng bị thì lỗi từ phía Facebook.
       options:
         - Didn't try / Chưa thử
-        - "No, only in fMess / Không, chỉ fMess bị"
+        - "No, only in aMess / Không, chỉ aMess bị"
         - "Yes, there too / Có, ở đó cũng bị"
     validations:
       required: false
