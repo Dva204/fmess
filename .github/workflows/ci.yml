@@ -39,3 +39,4 @@ jobs:
       - run: node tests/recover.mjs
       - run: node tests/settings-prefs.mjs
       - run: node tests/marks.mjs
+      - run: node tests/pro-features.mjs

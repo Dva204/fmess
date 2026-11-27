@@ -1,0 +1,13 @@
+/* aMess theme
+   name: Discord
+   preview: #5865f2 #2b2d31 #313338 #5865f2 #383a40
+*/
+:root, html[data-fmess-dark] {
+  --messenger-card-background: #2b2d31;
+  --surface-background: #313338;
+  --web-wash: #1e1f22;
+  --chat-outgoing-message-bubble-background-color: #5865f2;
+  --chat-incoming-message-bubble-background-color: #383a40;
+  --accent: #5865f2;
+  --primary-button-background: #5865f2;
+}

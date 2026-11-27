@@ -14,6 +14,8 @@
     "allow-list-themes",
     "allow-add-theme",
     "allow-remove-theme",
+    "allow-export-theme",
+    "allow-save-custom-theme",
     "allow-list-fonts",
     "allow-add-font",
     "allow-remove-font",
@@ -33,6 +35,11 @@
     "allow-set-lock-pin",
     "allow-disable-lock",
     "allow-lock-now",
+    "allow-list-snippets",
+    "allow-save-snippet",
+    "allow-delete-snippet",
+    "allow-list-reminders",
+    "allow-delete-reminder",
     "core:app:allow-version"
   ]
 }

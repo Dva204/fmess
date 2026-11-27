@@ -442,6 +442,48 @@
     </div>
   </section>
 
+  <section id="pro-section" hidden>
+    <h2 data-i18n="proTools">aMess Pro</h2>
+    <div class="group">
+      <label class="row">
+        <span class="label"><span data-i18n="privacyBlur">Privacy Mode (Blur)</span>
+          <span class="hint" data-i18n="privacyBlurHint">Blurs names, avatars, previews, and messages. Hover or hold Alt to reveal; toggle with Ctrl/Cmd+Shift+B.</span>
+        </span>
+        <span class="switch"><input type="checkbox" data-key="privacyBlur"><span></span></span>
+      </label>
+      <div class="row">
+        <span class="label"><span data-i18n="proAccounts">Accounts (isolated sessions)</span>
+          <span class="hint" id="accounts-list">Primary</span>
+        </span>
+        <span class="actions">
+          <input type="text" id="new-account-name" placeholder="Work" maxlength="40" style="width:120px;">
+          <button type="button" id="add-account-btn" data-i18n="add">Add…</button>
+        </span>
+      </div>
+      <div class="row">
+        <span class="label"><span data-i18n="proAppLock">App Lock (PIN)</span>
+          <span class="hint" id="lock-status-hint" data-i18n="proAppLockHint">Stored as salted SHA-256 hash. Auto-locks after inactivity.</span>
+        </span>
+        <span class="actions">
+          <input type="password" id="lock-pin-input" placeholder="PIN (4+)" style="width:90px;">
+          <input type="number" id="lock-mins-input" min="0" value="15" title="Auto-lock minutes" style="width:60px;">
+          <button type="button" id="save-lock-btn" data-i18n="save">Save</button>
+          <button type="button" id="lock-now-btn" data-i18n="lockNow">Lock</button>
+        </span>
+      </div>
+      <div class="row">
+        <span class="label"><span data-i18n="proSnippets">Quick Reply Snippets (/trigger + Tab)</span>
+          <span class="hint" id="snippets-list">No snippets yet. Never auto-sends.</span>
+        </span>
+        <span class="actions">
+          <input type="text" id="snip-trigger" placeholder="/hi" style="width:70px;">
+          <input type="text" id="snip-content" placeholder="Hi {ten}!" style="width:140px;">
+          <button type="button" id="add-snip-btn" data-i18n="save">Save</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
   <h2 data-i18n="licensesHeading">About &amp; Open-source licenses</h2>
   <div class="group">
     <div class="row">
@@ -474,6 +516,15 @@
     activate: 'Kích hoạt',
     deactivate: 'Hủy kích hoạt',
     licensesHeading: 'Giới thiệu & Giấy phép mã nguồn mở',
+    proTools: 'Tính năng aMess Pro',
+    privacyBlur: 'Chế độ riêng tư (Làm mờ)',
+    privacyBlurHint: 'Làm mờ tên, ảnh đại diện, xem trước và nội dung chat. Rê chuột hoặc giữ Alt để hiện; bật/tắt bằng Ctrl/Cmd+Shift+B.',
+    proAccounts: 'Nhiều tài khoản (phiên tách biệt)',
+    proAppLock: 'Khóa ứng dụng (PIN)',
+    proAppLockHint: 'Lưu dạng băm SHA-256 có muối. Tự khóa khi không hoạt động.',
+    proSnippets: 'Mẫu trả lời nhanh (/tên + Tab)',
+    save: 'Lưu',
+    lockNow: 'Khóa ngay',
     licensesBody: 'Phát triển từ fMess (giấy phép MIT, © fMess contributors). Xây dựng bằng Tauri, Rust, cssparser, fontdb, ed25519-dalek và các thư viện mã nguồn mở. aMess không liên kết với Meta.',
     general: 'Chung',
     language: 'Ngôn ngữ',
@@ -904,7 +955,38 @@
       hint.textContent = say('Offline Ed25519 license verification. No server or analytics.', 'Xác minh khóa Ed25519 hoàn toàn ngoại tuyến. Không máy chủ, không theo dõi.');
     }
     window.__amessPlan = plan;
+    const proSec = document.getElementById('pro-section');
+    if (proSec) proSec.hidden = !isPro;
+    if (isPro) {
+      invoke('list_accounts').then((v) => {
+        document.getElementById('accounts-list').textContent = (v.accounts || []).map((a) => `${a.name}${a.id === v.activeId ? ' ★' : ''}`).join(', ');
+      }, () => {});
+      invoke('list_snippets').then((list) => {
+        document.getElementById('snippets-list').textContent = list.length ? list.map((s) => `/${s.trigger}`).join(', ') : say('No snippets yet. Never auto-sends.', 'Chưa có mẫu nào. Không tự động gửi.');
+      }, () => {});
+      invoke('get_lock_status').then((st) => {
+        document.getElementById('lock-status-hint').textContent = st.enabled
+          ? say(`PIN active (auto-lock: ${st.autoLockMinutes}m).`, `Đang bật PIN (tự khóa sau ${st.autoLockMinutes} phút).`)
+          : say('Stored as salted SHA-256 hash. Auto-locks after inactivity.', 'Lưu dạng băm SHA-256 có muối. Tự khóa khi không hoạt động.');
+      }, () => {});
+    }
   };
+  document.getElementById('add-account-btn').addEventListener('click', async () => {
+    const el = document.getElementById('new-account-name');
+    if (!el.value.trim()) return;
+    try { await invoke('add_account', { name: el.value.trim() }); el.value = ''; renderPlan(await invoke('get_plan_status')); } catch (err) { showError(err); }
+  });
+  document.getElementById('save-lock-btn').addEventListener('click', async () => {
+    const pin = document.getElementById('lock-pin-input').value;
+    const mins = Number(document.getElementById('lock-mins-input').value) || 0;
+    try { await invoke('set_lock_pin', { pin, autoLockMinutes: mins, biometricEnabled: false }); document.getElementById('lock-pin-input').value = ''; renderPlan(await invoke('get_plan_status')); } catch (err) { showError(err); }
+  });
+  document.getElementById('lock-now-btn').addEventListener('click', () => invoke('lock_now').catch(showError));
+  document.getElementById('add-snip-btn').addEventListener('click', async () => {
+    const trigger = document.getElementById('snip-trigger').value;
+    const content = document.getElementById('snip-content').value;
+    try { await invoke('save_snippet', { id: null, trigger, content }); document.getElementById('snip-trigger').value = ''; document.getElementById('snip-content').value = ''; renderPlan(await invoke('get_plan_status')); } catch (err) { showError(err); }
+  });
   document.getElementById('activate-license').addEventListener('click', async () => {
     const input = document.getElementById('license-key-input');
     const key = input.value.trim();

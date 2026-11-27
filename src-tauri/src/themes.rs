@@ -33,7 +33,11 @@ const BUILT_IN: &[(&str, &str)] = &[
     ("zalo", include_str!("../themes/zalo.css")),
     ("whatsapp", include_str!("../themes/whatsapp.css")),
     ("teams", include_str!("../themes/teams.css")),
+    ("telegram", include_str!("../themes/telegram.css")),
+    ("discord", include_str!("../themes/discord.css")),
+    ("imessage", include_str!("../themes/imessage.css")),
 ];
+const PRO_BUILT_IN: &[&str] = &["telegram", "discord", "imessage"];
 const MAX_SIZE: usize = 2 * 1024 * 1024;
 
 #[derive(Serialize)]
@@ -47,8 +51,10 @@ pub struct ThemeInfo {
 
 #[tauri::command]
 pub fn list_themes<R: Runtime>(app: AppHandle<R>) -> Vec<ThemeInfo> {
+    let allow_pro = crate::features::is_enabled(&app, crate::features::Feature::AdvancedThemes);
     let mut themes: Vec<ThemeInfo> = BUILT_IN
         .iter()
+        .filter(|(id, _)| allow_pro || !PRO_BUILT_IN.contains(id))
         .map(|(id, css)| ThemeInfo {
             id: id.to_string(),
             name: header(css, "name").unwrap_or_else(|| id.to_string()),
@@ -137,6 +143,31 @@ pub fn remove_theme<R: Runtime>(app: AppHandle<R>, id: String) -> Result<(), Str
         settings::clear_theme(&app)?;
     }
     Ok(())
+}
+
+/// Pro #6: Export any theme's CSS text (built-in or custom).
+#[tauri::command]
+pub fn export_theme<R: Runtime>(app: AppHandle<R>, id: String) -> Result<String, String> {
+    crate::features::require(&app, crate::features::Feature::AdvancedThemes)?;
+    css(&app, &id).ok_or_else(|| "Theme not found".to_string())
+}
+
+/// Pro #6: Save CSS from the live theme editor after strict cssparser validation.
+#[tauri::command]
+pub fn save_custom_theme<R: Runtime>(app: AppHandle<R>, name: String, css_text: String) -> Result<String, String> {
+    crate::features::require(&app, crate::features::Feature::AdvancedThemes)?;
+    let lang = i18n::current(&app);
+    check(&css_text).map_err(|problem| problem.text(lang))?;
+    let mut id = slug(&name);
+    if BUILT_IN.iter().any(|(built_in, _)| *built_in == id) {
+        id.push_str("-custom");
+    }
+    let dir = folder(&app).ok_or(no_folder(lang))?;
+    let target = dir.join(format!("{id}.css"));
+    fs::create_dir_all(&dir)
+        .and_then(|()| fs::write(&target, css_text))
+        .map_err(|err| err.to_string())?;
+    Ok(id)
 }
 
 /// The chosen theme as the page takes it: its CSS, and whether it wants

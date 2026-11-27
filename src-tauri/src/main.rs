@@ -16,9 +16,11 @@ mod links;
 mod menu;
 mod notify;
 mod recover;
+mod reminders;
 #[cfg(debug_assertions)]
 mod probe;
 mod settings;
+mod snippets;
 mod themes;
 mod update;
 mod webview;
@@ -83,6 +85,8 @@ fn main() {
             themes::list_themes,
             themes::add_theme,
             themes::remove_theme,
+            themes::export_theme,
+            themes::save_custom_theme,
             fonts::list_fonts,
             fonts::add_font,
             fonts::remove_font,
@@ -107,12 +111,22 @@ fn main() {
             app_lock::disable_lock,
             app_lock::lock_now,
             app_lock::unlock_with_pin,
+            snippets::list_snippets,
+            snippets::save_snippet,
+            snippets::delete_snippet,
+            reminders::list_reminders,
+            reminders::add_reminder,
+            reminders::delete_reminder,
+            reminders::get_chat_note,
+            reminders::set_chat_note,
         ])
         .on_menu_event(menu::handle)
         .setup(|app| {
             let handle = app.handle();
             license::init(handle);
             accounts::init(handle);
+            snippets::init(handle);
+            reminders::init(handle);
             let settings = settings::init(handle);
             #[cfg(windows)]
             notify::register_app_id(handle, settings.app_name());

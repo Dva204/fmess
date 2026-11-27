@@ -66,6 +66,8 @@ pub struct Settings {
     pub toggle_shortcut: Option<String>,
     /// Basic Do Not Disturb schedule by weekday & time (Free).
     pub dnd: DndSchedule,
+    /// Pro #3: Blur names, avatars, previews, and chat content; reveal on hover/Alt.
+    pub privacy_blur: bool,
 }
 
 /// In CSS pixels. Set by the page (set_pane_widths), not the Settings window.
@@ -103,6 +105,7 @@ impl Default for Settings {
             always_on_top: false,
             toggle_shortcut: None,
             dnd: DndSchedule::default(),
+            privacy_blur: false,
         }
     }
 }
@@ -231,6 +234,7 @@ pub fn update_settings<R: Runtime>(
         if settings.block_typing != previous.block_typing
             || settings.hide_avatars != previous.hide_avatars
             || settings.redact_mode != previous.redact_mode
+            || settings.privacy_blur != previous.privacy_blur
             || settings.spell_check != previous.spell_check
             || settings.theme != previous.theme
             || settings.font() != previous.font()
@@ -350,6 +354,7 @@ pub fn page_settings<R: Runtime>(app: &AppHandle<R>, settings: &Settings) -> Str
         "blockTyping": settings.block_typing,
         "hideAvatars": settings.hide_avatars,
         "redactMode": settings.redact_mode,
+        "privacyBlur": settings.privacy_blur && crate::features::is_enabled(app, crate::features::Feature::PrivacyBlur),
         "spellCheck": settings.spell_check,
         "theme": themes::for_page(app, settings.theme.as_deref()),
         "font": settings.font(),

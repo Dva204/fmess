@@ -29,6 +29,13 @@
     "allow-list-accounts",
     "allow-switch-account",
     "allow-lock-now",
+    "allow-list-snippets",
+    "allow-list-reminders",
+    "allow-add-reminder",
+    "allow-delete-reminder",
+    "allow-get-chat-note",
+    "allow-set-chat-note",
+    "allow-list-themes",
     "core:window:allow-start-dragging",
     "core:window:allow-internal-toggle-maximize"
   ]

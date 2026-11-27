@@ -41,6 +41,8 @@ fn main() {
                 "list_themes",
                 "add_theme",
                 "remove_theme",
+                "export_theme",
+                "save_custom_theme",
                 "list_fonts",
                 "add_font",
                 "remove_font",
@@ -63,6 +65,14 @@ fn main() {
                 "disable_lock",
                 "lock_now",
                 "unlock_with_pin",
+                "list_snippets",
+                "save_snippet",
+                "delete_snippet",
+                "list_reminders",
+                "add_reminder",
+                "delete_reminder",
+                "get_chat_note",
+                "set_chat_note",
             ])),
     )
     .expect("failed to run tauri-build");

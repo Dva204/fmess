@@ -1,0 +1,22 @@
+/* aMess theme
+   name: iMessage
+   mode: light
+   preview: #007aff #f5f5f7 #ffffff #007aff #e9e9eb
+*/
+:root {
+  --messenger-card-background: #f5f5f7;
+  --surface-background: #ffffff;
+  --web-wash: #ffffff;
+  --chat-outgoing-message-bubble-background-color: #007aff;
+  --chat-incoming-message-bubble-background-color: #e9e9eb;
+  --accent: #007aff;
+  --primary-button-background: #007aff;
+}
+html[data-fmess-dark] {
+  --messenger-card-background: #1c1c1e;
+  --surface-background: #000000;
+  --web-wash: #000000;
+  --chat-outgoing-message-bubble-background-color: #0a84ff;
+  --chat-incoming-message-bubble-background-color: #262629;
+  --accent: #0a84ff;
+}

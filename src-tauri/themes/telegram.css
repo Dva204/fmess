@@ -1,0 +1,22 @@
+/* aMess theme
+   name: Telegram
+   mode: light
+   preview: #2aabee #ffffff #eff5fb #effdde #ffffff
+*/
+:root {
+  --messenger-card-background: #ffffff;
+  --surface-background: #ffffff;
+  --web-wash: #eff5fb;
+  --chat-outgoing-message-bubble-background-color: #effdde;
+  --chat-incoming-message-bubble-background-color: #ffffff;
+  --accent: #2aabee;
+  --primary-button-background: #2aabee;
+}
+html[data-fmess-dark] {
+  --messenger-card-background: #17212b;
+  --surface-background: #17212b;
+  --web-wash: #0e1621;
+  --chat-outgoing-message-bubble-background-color: #2b5278;
+  --chat-incoming-message-bubble-background-color: #182533;
+  --accent: #5288c1;
+}
