@@ -1,5 +1,6 @@
 [package]
 name = "amess"
+default-run = "amess"
 version = "0.1.0"
 description = "Lightweight desktop chat client with productivity tools (forked from fMess)"
 authors = ["Đỗ Văn An <andovan388@gmail.com>", "toanbku"]
