@@ -38,6 +38,18 @@ fn icon(theme: Option<&str>) -> (&'static [u8], Option<&'static [u8]>) {
             include_bytes!("../icons/themes/teams-256.png"),
             Some(include_bytes!("../icons/themes/teams-512.png")),
         ),
+        Some("telegram") => (
+            include_bytes!("../icons/themes/telegram-256.png"),
+            Some(include_bytes!("../icons/themes/telegram-512.png")),
+        ),
+        Some("discord") => (
+            include_bytes!("../icons/themes/discord-256.png"),
+            Some(include_bytes!("../icons/themes/discord-512.png")),
+        ),
+        Some("imessage") => (
+            include_bytes!("../icons/themes/imessage-256.png"),
+            Some(include_bytes!("../icons/themes/imessage-512.png")),
+        ),
         _ => (include_bytes!("../icons/128x128@2x.png"), None),
     }
 }

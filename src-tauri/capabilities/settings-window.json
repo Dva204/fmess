@@ -35,9 +35,6 @@
     "allow-set-lock-pin",
     "allow-disable-lock",
     "allow-lock-now",
-    "allow-list-snippets",
-    "allow-save-snippet",
-    "allow-delete-snippet",
     "allow-list-reminders",
     "allow-delete-reminder",
     "core:app:allow-version"

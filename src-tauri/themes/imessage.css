@@ -1,22 +1,193 @@
 /* aMess theme
    name: iMessage
-   mode: light
-   preview: #007aff #f5f5f7 #ffffff #007aff #e9e9eb
+   preview: #007aff #f2f2f7 #ffffff #007aff #e9e9eb
 */
+
+/* Apple Messages (macOS) colours — light and, while Messenger is dark, dark. */
 :root {
-  --messenger-card-background: #f5f5f7;
-  --surface-background: #ffffff;
-  --web-wash: #ffffff;
-  --chat-outgoing-message-bubble-background-color: #007aff;
-  --chat-incoming-message-bubble-background-color: #e9e9eb;
-  --accent: #007aff;
-  --primary-button-background: #007aff;
+  --im-brand: #007aff;
+  --im-brand-soft: rgba(0, 122, 255, 0.14);
+  --im-brand-soft-text: #007aff;
+  --im-sidebar: #f2f2f7;
+  --im-chat: #ffffff;
+  --im-field: #e5e5ea;
+  --im-hover: rgba(0, 0, 0, 0.045);
+  --im-selected: #007aff;
+  --im-line: #d1d1d6;
+  --im-text: #000000;
+  --im-text-2: #8e8e93;
+  --im-icon: #007aff;
+  --im-out: #007aff;
+  --im-out-text: #ffffff;
+  --im-in: #e9e9eb;
+  --im-in-text: #000000;
+  --im-scroll: rgba(0, 0, 0, 0.25);
 }
+
 html[data-fmess-dark] {
-  --messenger-card-background: #1c1c1e;
-  --surface-background: #000000;
-  --web-wash: #000000;
-  --chat-outgoing-message-bubble-background-color: #0a84ff;
-  --chat-incoming-message-bubble-background-color: #262629;
-  --accent: #0a84ff;
+  --im-brand: #0a84ff;
+  --im-brand-soft: rgba(10, 132, 255, 0.22);
+  --im-brand-soft-text: #64b5ff;
+  --im-sidebar: #1c1c1e;
+  --im-chat: #000000;
+  --im-field: #2c2c2e;
+  --im-hover: rgba(255, 255, 255, 0.06);
+  --im-selected: #0a84ff;
+  --im-line: #38383a;
+  --im-text: #ffffff;
+  --im-text-2: #98989d;
+  --im-icon: #0a84ff;
+  --im-out: #0a84ff;
+  --im-out-text: #ffffff;
+  --im-in: #262629;
+  --im-in-text: #ffffff;
+  --im-scroll: rgba(255, 255, 255, 0.25);
+}
+
+:root,
+.__fb-dark-mode,
+.__fb-light-mode,
+[style*="--chat-outgoing-message-bubble-background-color"] {
+  --accent: var(--im-brand) !important;
+  --primary-button-background: var(--im-brand) !important;
+  --primary-button-text: #ffffff !important;
+  --mwp-primary-theme-color: var(--im-brand) !important;
+  --primary-deemphasized-button-background: var(--im-brand-soft) !important;
+  --primary-deemphasized-button-text: var(--im-brand-soft-text) !important;
+  --text-highlight: var(--im-brand-soft) !important;
+  --primary-text: var(--im-text) !important;
+  --secondary-text: var(--im-text-2) !important;
+  --placeholder-text: var(--im-text-2) !important;
+  --primary-icon: var(--im-icon) !important;
+  --secondary-icon: var(--im-text-2) !important;
+  --placeholder-icon: var(--im-text-2) !important;
+  --blue-link: var(--im-brand) !important;
+  --divider: var(--im-line) !important;
+  --web-wash: var(--im-sidebar) !important;
+  --surface-background: var(--im-chat) !important;
+  --card-background: var(--im-chat) !important;
+  --messenger-card-background: var(--im-chat) !important;
+  --popover-background: var(--im-sidebar) !important;
+  --comment-background: var(--im-field) !important;
+  --input-background: var(--im-field) !important;
+  --secondary-button-background: var(--im-field) !important;
+  --hover-overlay: var(--im-hover) !important;
+
+  --chat-bubble-border-radius: 18px !important;
+  --chat-outgoing-message-bubble-background-color: var(--im-out) !important;
+  --chat-outgoing-message-background-gradient: initial !important;
+  --chat-outgoing-message-text-color: var(--im-out-text) !important;
+  --chat-message-text-color: var(--im-out-text) !important;
+  --chat-incoming-message-bubble-background-color: var(--im-in) !important;
+  --chat-incoming-message-text-color: var(--im-in-text) !important;
+  --chat-admin-text-color: var(--im-text-2) !important;
+  --chat-replied-message-background-color: var(--im-field) !important;
+  --chat-composer-background-color: var(--im-chat) !important;
+  --chat-composer-input-background-color: transparent !important;
+  --chat-composer-button-color: var(--im-brand) !important;
+  --chat-composer-caret-color: var(--im-brand) !important;
+  --chat-edit-message-overlay-color: var(--im-field) !important;
+  --chat-scrollbar-thumb-color: var(--im-scroll) !important;
+  --mwp-header-background-color: var(--im-sidebar) !important;
+  --mwp-header-button-color: var(--im-brand) !important;
+  --mwp-header-text-color: var(--im-text) !important;
+  --mwp-subheader-text-color: var(--im-text-2) !important;
+  --mwp-message-row-background: transparent !important;
+  --reaction-pill-background-color: var(--im-sidebar) !important;
+  --reaction-pill-multireact-selected-color: var(--im-brand-soft) !important;
+}
+
+/* Apple SF Pro / system font stack. */
+html,
+html body,
+html :is(div, span, a, h1, h2, h3, h4, input, textarea, button, label, p) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* macOS Messages sidebar: soft tinted column with iMessage Blue active row. */
+html[data-fmess-chats] [data-fmess-list] {
+  background: var(--im-sidebar) !important;
+  border-right: 1px solid var(--im-line) !important;
+  --messenger-card-background: var(--im-sidebar) !important;
+  --surface-background: var(--im-sidebar) !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[role="link"] {
+  border-radius: 10px !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"],
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"]:hover {
+  background: var(--im-selected) !important;
+  --primary-text: #ffffff !important;
+  --secondary-text: rgba(255, 255, 255, 0.85) !important;
+  --primary-icon: #ffffff !important;
+  --secondary-icon: rgba(255, 255, 255, 0.85) !important;
+  --hover-overlay: transparent !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"] span {
+  color: #ffffff !important;
+}
+
+/* Pure white (light) / OLED black (dark) chat canvas. */
+html[data-fmess-chats] [role="main"],
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] {
+  background: var(--im-chat) !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] [style*="background-image"]:has([role="log"]) {
+  background: transparent !important;
+}
+
+/* Frosted-style header bar with hairline separator. */
+html[data-fmess-chats] [role="main"] [data-fmess-ui="chat-header"] {
+  background: var(--im-sidebar) !important;
+  border-bottom: 1px solid var(--im-line) !important;
+  box-shadow: none !important;
+}
+
+/* iMessage pill-shaped bordered composer box. */
+html[data-fmess-chats] [role="main"] div:has(> [data-fmess-ui="composer"]) {
+  background: var(--im-chat) !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-fmess-ui="composer"] [role="textbox"] {
+  font-size: 14px !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-fmess-ui="composer"] > div:has([role="textbox"]) {
+  border: 1px solid var(--im-line) !important;
+  border-radius: 20px !important;
+  background: var(--im-chat) !important;
+}
+
+/* Tooltips and toasts keep legible text on inverted backgrounds. */
+[role="tooltip"] .__fb-dark-mode,
+[role="tooltip"].__fb-dark-mode {
+  --primary-text: #f5f6f7 !important;
+  --secondary-text: #b0b3b8 !important;
+  --primary-icon: #f5f6f7 !important;
+  --secondary-icon: #b0b3b8 !important;
+}
+[role="tooltip"] .__fb-light-mode,
+[role="tooltip"].__fb-light-mode {
+  --primary-text: #050505 !important;
+  --secondary-text: #65676b !important;
+  --primary-icon: #050505 !important;
+  --secondary-icon: #65676b !important;
+}
+html:not([data-fmess-dark]) .__fb-dark-mode {
+  --primary-text: #e4e6eb !important;
+  --secondary-text: #b0b3b8 !important;
+  --primary-icon: #e4e6eb !important;
+  --secondary-icon: #b0b3b8 !important;
+  --secondary-button-background: #3a3b3c !important;
+}
+html[data-fmess-dark] .__fb-light-mode {
+  --primary-text: #050505 !important;
+  --secondary-text: #65676b !important;
+  --primary-icon: #050505 !important;
+  --secondary-icon: #65676b !important;
+  --secondary-button-background: #e4e6eb !important;
 }

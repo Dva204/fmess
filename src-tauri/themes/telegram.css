@@ -1,22 +1,194 @@
 /* aMess theme
    name: Telegram
-   mode: light
-   preview: #2aabee #ffffff #eff5fb #effdde #ffffff
+   preview: #2aabee #ffffff #d9e9f5 #effdde #ffffff
 */
+
+/* Telegram Desktop colours — light and, while Messenger is dark, dark. */
 :root {
-  --messenger-card-background: #ffffff;
-  --surface-background: #ffffff;
-  --web-wash: #eff5fb;
-  --chat-outgoing-message-bubble-background-color: #effdde;
-  --chat-incoming-message-bubble-background-color: #ffffff;
-  --accent: #2aabee;
-  --primary-button-background: #2aabee;
+  --tg-brand: #3390ec;
+  --tg-brand-hover: #2b82d9;
+  --tg-brand-soft: #e3f2fd;
+  --tg-brand-soft-text: #1c7cd6;
+  --tg-sidebar: #ffffff;
+  --tg-chat: #d5e5f2;
+  --tg-chat-pattern: radial-gradient(circle at 20px 20px, rgba(51, 144, 236, 0.07) 1.5px, transparent 1.5px);
+  --tg-field: #f1f3f5;
+  --tg-hover: rgba(0, 0, 0, 0.045);
+  --tg-selected: #3390ec;
+  --tg-line: #e4e8ec;
+  --tg-text: #000000;
+  --tg-text-2: #707579;
+  --tg-icon: #707579;
+  --tg-out: #effdde;
+  --tg-out-text: #000000;
+  --tg-in: #ffffff;
+  --tg-in-text: #000000;
+  --tg-quote: rgba(51, 144, 236, 0.12);
+  --tg-scroll: rgba(0, 0, 0, 0.28);
+  --tg-selection: rgba(51, 144, 236, 0.25);
 }
+
 html[data-fmess-dark] {
-  --messenger-card-background: #17212b;
-  --surface-background: #17212b;
-  --web-wash: #0e1621;
-  --chat-outgoing-message-bubble-background-color: #2b5278;
-  --chat-incoming-message-bubble-background-color: #182533;
-  --accent: #5288c1;
+  --tg-brand: #5288c1;
+  --tg-brand-hover: #64a0dc;
+  --tg-brand-soft: #202b36;
+  --tg-brand-soft-text: #71b5f5;
+  --tg-sidebar: #17212b;
+  --tg-chat: #0e1621;
+  --tg-chat-pattern: radial-gradient(circle at 20px 20px, rgba(82, 136, 193, 0.08) 1.5px, transparent 1.5px);
+  --tg-field: #242f3d;
+  --tg-hover: rgba(255, 255, 255, 0.055);
+  --tg-selected: #2b5278;
+  --tg-line: #101921;
+  --tg-text: #f5f5f5;
+  --tg-text-2: #7f91a4;
+  --tg-icon: #8a9aa9;
+  --tg-out: #2b5278;
+  --tg-out-text: #ffffff;
+  --tg-in: #182533;
+  --tg-in-text: #f5f5f5;
+  --tg-quote: rgba(82, 136, 193, 0.18);
+  --tg-scroll: rgba(255, 255, 255, 0.22);
+  --tg-selection: rgba(82, 136, 193, 0.35);
+}
+
+:root,
+.__fb-dark-mode,
+.__fb-light-mode,
+[style*="--chat-outgoing-message-bubble-background-color"] {
+  --accent: var(--tg-brand) !important;
+  --primary-button-background: var(--tg-brand) !important;
+  --primary-button-text: #ffffff !important;
+  --mwp-primary-theme-color: var(--tg-brand) !important;
+  --primary-deemphasized-button-background: var(--tg-brand-soft) !important;
+  --primary-deemphasized-button-text: var(--tg-brand-soft-text) !important;
+  --text-highlight: var(--tg-selection) !important;
+  --primary-text: var(--tg-text) !important;
+  --secondary-text: var(--tg-text-2) !important;
+  --placeholder-text: var(--tg-text-2) !important;
+  --primary-icon: var(--tg-icon) !important;
+  --secondary-icon: var(--tg-text-2) !important;
+  --placeholder-icon: var(--tg-text-2) !important;
+  --blue-link: var(--tg-brand) !important;
+  --divider: var(--tg-line) !important;
+  --web-wash: var(--tg-sidebar) !important;
+  --surface-background: var(--tg-sidebar) !important;
+  --card-background: var(--tg-sidebar) !important;
+  --messenger-card-background: var(--tg-sidebar) !important;
+  --popover-background: var(--tg-sidebar) !important;
+  --comment-background: var(--tg-field) !important;
+  --input-background: var(--tg-field) !important;
+  --secondary-button-background: var(--tg-field) !important;
+  --hover-overlay: var(--tg-hover) !important;
+
+  --chat-bubble-border-radius: 14px !important;
+  --chat-outgoing-message-bubble-background-color: var(--tg-out) !important;
+  --chat-outgoing-message-background-gradient: initial !important;
+  --chat-outgoing-message-text-color: var(--tg-out-text) !important;
+  --chat-message-text-color: var(--tg-out-text) !important;
+  --chat-incoming-message-bubble-background-color: var(--tg-in) !important;
+  --chat-incoming-message-text-color: var(--tg-in-text) !important;
+  --chat-admin-text-color: var(--tg-text-2) !important;
+  --chat-replied-message-background-color: var(--tg-quote) !important;
+  --chat-composer-background-color: var(--tg-sidebar) !important;
+  --chat-composer-input-background-color: var(--tg-field) !important;
+  --chat-composer-button-color: var(--tg-brand) !important;
+  --chat-composer-caret-color: var(--tg-brand) !important;
+  --chat-edit-message-overlay-color: var(--tg-field) !important;
+  --chat-scrollbar-thumb-color: var(--tg-scroll) !important;
+  --mwp-header-background-color: var(--tg-sidebar) !important;
+  --mwp-header-button-color: var(--tg-icon) !important;
+  --mwp-header-text-color: var(--tg-text) !important;
+  --mwp-subheader-text-color: var(--tg-text-2) !important;
+  --mwp-message-row-background: transparent !important;
+  --reaction-pill-background-color: var(--tg-sidebar) !important;
+  --reaction-pill-multireact-selected-color: var(--tg-brand-soft) !important;
+}
+
+/* Sidebar with Telegram's crisp divider and blue active chat row. */
+html[data-fmess-chats] [data-fmess-list] {
+  background: var(--tg-sidebar) !important;
+  border-right: 1px solid var(--tg-line) !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[role="link"] {
+  border-radius: 10px !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"],
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"]:hover {
+  background: var(--tg-selected) !important;
+  --primary-text: #ffffff !important;
+  --secondary-text: rgba(255, 255, 255, 0.85) !important;
+  --primary-icon: #ffffff !important;
+  --secondary-icon: rgba(255, 255, 255, 0.85) !important;
+  --hover-overlay: transparent !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"] span {
+  color: #ffffff !important;
+}
+
+/* Chat canvas: Telegram's tinted wallpaper with subtle dot pattern. */
+html[data-fmess-chats] [role="main"],
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] {
+  background-color: var(--tg-chat) !important;
+  background-image: var(--tg-chat-pattern) !important;
+  background-size: 40px 40px !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] [style*="background-image"]:has([role="log"]) {
+  background: transparent !important;
+}
+
+/* Header & Composer bars stay solid sidebar surface. */
+html[data-fmess-chats] [role="main"] [data-fmess-ui="chat-header"] {
+  background: var(--tg-sidebar) !important;
+  border-bottom: 1px solid var(--tg-line) !important;
+  box-shadow: none !important;
+}
+
+html[data-fmess-chats] [role="main"] div:has(> [data-fmess-ui="composer"]) {
+  background: var(--tg-sidebar) !important;
+  border-top: 1px solid var(--tg-line) !important;
+}
+
+/* Date pill in Telegram's translucent badge style. */
+html[data-fmess-chats] [role="main"] [data-scope="date_break"] > span > span {
+  padding: 3px 10px !important;
+  border-radius: 12px !important;
+  background: rgba(0, 0, 0, 0.22) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* Tooltips and toasts keep legible text on inverted backgrounds. */
+[role="tooltip"] .__fb-dark-mode,
+[role="tooltip"].__fb-dark-mode {
+  --primary-text: #f5f6f7 !important;
+  --secondary-text: #b0b3b8 !important;
+  --primary-icon: #f5f6f7 !important;
+  --secondary-icon: #b0b3b8 !important;
+}
+[role="tooltip"] .__fb-light-mode,
+[role="tooltip"].__fb-light-mode {
+  --primary-text: #050505 !important;
+  --secondary-text: #65676b !important;
+  --primary-icon: #050505 !important;
+  --secondary-icon: #65676b !important;
+}
+html:not([data-fmess-dark]) .__fb-dark-mode {
+  --primary-text: #e4e6eb !important;
+  --secondary-text: #b0b3b8 !important;
+  --primary-icon: #e4e6eb !important;
+  --secondary-icon: #b0b3b8 !important;
+  --secondary-button-background: #3a3b3c !important;
+}
+html[data-fmess-dark] .__fb-light-mode {
+  --primary-text: #050505 !important;
+  --secondary-text: #65676b !important;
+  --primary-icon: #050505 !important;
+  --secondary-icon: #65676b !important;
+  --secondary-button-background: #e4e6eb !important;
 }

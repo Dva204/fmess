@@ -564,15 +564,26 @@ html[data-fmess-media] #fmess-search-box {
 }
 /* Messenger's field (with its back button while searching) takes no room in
    the list and can't be seen, but can take the focus; with it, it covers the
-   "Chat" title's row, and the results show under it. */
-html[data-fmess-chats] [data-fmess-list] > div > div > div:has(input[type="search"]) {
+   "Chat" title's row, and the results show under it. Guard with :not(:has(...))
+   so a wrapper that also holds the chat list ([role="grid"]) is never
+   collapsed to height 0 when Messenger changes DOM nesting. */
+html[data-fmess-chats] [data-fmess-list] div:has(> div > div > div > label input[type="search"]):not(:has([role="grid"], [role="tablist"], h1)),
+html[data-fmess-chats] [data-fmess-list] div:has(> div > div > label input[type="search"]):not(:has([role="grid"], [role="tablist"], h1)),
+html[data-fmess-chats] [data-fmess-list] div:has(> div > label input[type="search"]):not(:has([role="grid"], [role="tablist"], h1)) {
   /* Over the title's row, which comes before it. */
+  position: relative !important;
   z-index: 5 !important;
   height: 0 !important;
   min-height: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 html[data-fmess-chats] [data-fmess-list] div:has(> label input[type="search"]):not(:focus-within) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -652,13 +663,13 @@ html[data-fmess-chats] [data-fmess-list] [role="tablist"] {
 /* The pills' row: 8px above and below, a line (Teams' 41px), the pills
    32px in, under the title; the chats start 6px under the line, as Teams'
    first section does. */
-html[data-fmess-chats] [data-fmess-list] div:has(> div > div > [role="tablist"]) {
+html[data-fmess-chats] [data-fmess-list] div:has(> div > div > [role="tablist"]):not(:has([role="grid"], input[type="search"], h1)) {
   margin: 0 0 6px !important;
   padding: 8px 0 8px 32px !important;
   border-bottom: 1px solid var(--tm-stroke-subtle) !important;
 }
-html[data-fmess-chats] [data-fmess-list] div:has(> div > [role="tablist"]),
-html[data-fmess-chats] [data-fmess-list] div:has(> [role="tablist"]),
+html[data-fmess-chats] [data-fmess-list] div:has(> div > [role="tablist"]):not(:has([role="grid"], input[type="search"], h1)),
+html[data-fmess-chats] [data-fmess-list] div:has(> [role="tablist"]):not(:has([role="grid"], input[type="search"], h1)),
 html[data-fmess-chats] [data-fmess-list] [role="tablist"] {
   height: 24px !important;
   min-height: 0 !important;

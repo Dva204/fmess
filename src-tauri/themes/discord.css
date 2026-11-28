@@ -2,12 +2,182 @@
    name: Discord
    preview: #5865f2 #2b2d31 #313338 #5865f2 #383a40
 */
-:root, html[data-fmess-dark] {
-  --messenger-card-background: #2b2d31;
-  --surface-background: #313338;
-  --web-wash: #1e1f22;
-  --chat-outgoing-message-bubble-background-color: #5865f2;
-  --chat-incoming-message-bubble-background-color: #383a40;
-  --accent: #5865f2;
-  --primary-button-background: #5865f2;
+
+/* Discord Dark palette (always dark, whether Messenger is light or dark). */
+:root,
+html[data-fmess-dark] {
+  --dc-rail: #1e1f22;
+  --dc-sidebar: #2b2d31;
+  --dc-chat: #313338;
+  --dc-field: #383a40;
+  --dc-input: #1e1f22;
+  --dc-brand: #5865f2;
+  --dc-brand-soft: rgba(88, 101, 242, 0.24);
+  --dc-brand-soft-text: #c9cdfb;
+  --dc-hover: rgba(78, 80, 88, 0.35);
+  --dc-selected: #404249;
+  --dc-line: #1f2023;
+  --dc-text: #f2f3f5;
+  --dc-text-2: #949ba4;
+  --dc-icon: #b5bac1;
+  --dc-out: #5865f2;
+  --dc-out-text: #ffffff;
+  --dc-in: #2b2d31;
+  --dc-in-text: #dbdee1;
+  --dc-scroll: #1a1b1e;
+}
+
+:root,
+.__fb-dark-mode,
+.__fb-light-mode,
+[style*="--chat-outgoing-message-bubble-background-color"] {
+  --accent: var(--dc-brand) !important;
+  --primary-button-background: var(--dc-brand) !important;
+  --primary-button-text: #ffffff !important;
+  --mwp-primary-theme-color: var(--dc-brand) !important;
+  --primary-deemphasized-button-background: var(--dc-brand-soft) !important;
+  --primary-deemphasized-button-text: var(--dc-brand-soft-text) !important;
+  --text-highlight: rgba(88, 101, 242, 0.35) !important;
+  --primary-text: var(--dc-text) !important;
+  --secondary-text: var(--dc-text-2) !important;
+  --placeholder-text: var(--dc-text-2) !important;
+  --primary-icon: var(--dc-icon) !important;
+  --secondary-icon: var(--dc-text-2) !important;
+  --placeholder-icon: var(--dc-text-2) !important;
+  --blue-link: #00a8fc !important;
+  --divider: var(--dc-line) !important;
+  --web-wash: var(--dc-rail) !important;
+  --surface-background: var(--dc-chat) !important;
+  --card-background: var(--dc-sidebar) !important;
+  --messenger-card-background: var(--dc-sidebar) !important;
+  --popover-background: #111214 !important;
+  --comment-background: var(--dc-field) !important;
+  --input-background: var(--dc-input) !important;
+  --secondary-button-background: var(--dc-field) !important;
+  --hover-overlay: var(--dc-hover) !important;
+
+  --chat-bubble-border-radius: 8px !important;
+  --chat-outgoing-message-bubble-background-color: var(--dc-out) !important;
+  --chat-outgoing-message-background-gradient: initial !important;
+  --chat-outgoing-message-text-color: var(--dc-out-text) !important;
+  --chat-message-text-color: var(--dc-out-text) !important;
+  --chat-incoming-message-bubble-background-color: var(--dc-in) !important;
+  --chat-incoming-message-text-color: var(--dc-in-text) !important;
+  --chat-admin-text-color: var(--dc-text-2) !important;
+  --chat-replied-message-background-color: var(--dc-field) !important;
+  --chat-composer-background-color: var(--dc-chat) !important;
+  --chat-composer-input-background-color: var(--dc-field) !important;
+  --chat-composer-button-color: var(--dc-icon) !important;
+  --chat-composer-caret-color: var(--dc-text) !important;
+  --chat-edit-message-overlay-color: var(--dc-field) !important;
+  --chat-scrollbar-thumb-color: var(--dc-scroll) !important;
+  --mwp-header-background-color: var(--dc-chat) !important;
+  --mwp-header-button-color: var(--dc-icon) !important;
+  --mwp-header-text-color: var(--dc-text) !important;
+  --mwp-subheader-text-color: var(--dc-text-2) !important;
+  --mwp-message-row-background: transparent !important;
+  --reaction-pill-background-color: var(--dc-sidebar) !important;
+  --reaction-pill-multireact-selected-color: var(--dc-brand-soft) !important;
+}
+
+/* Discord font feel & dark canvas. */
+html[data-fmess-chats],
+html[data-fmess-chats] body {
+  background: var(--dc-chat) !important;
+  color: var(--dc-text) !important;
+  color-scheme: dark !important;
+}
+
+/* Discord's 56px server rail on the left of the DM sidebar. */
+html[data-fmess-chats] [data-fmess-list] {
+  position: relative !important;
+  box-sizing: border-box !important;
+  padding-left: 56px !important;
+  min-width: 320px !important;
+  background:
+    linear-gradient(var(--dc-rail), var(--dc-rail)) 0 0 / 56px 100% no-repeat,
+    var(--dc-sidebar) !important;
+  --messenger-card-background: transparent !important;
+  --surface-background: transparent !important;
+}
+
+/* Active pill + Blurple Home badge + separator + server circles in the rail. */
+html[data-fmess-chats] [data-fmess-list]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 280px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    /* White active indicator pill */
+    linear-gradient(#ffffff, #ffffff) 0 16px / 4px 36px no-repeat,
+    /* Blurple Home squircle */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%235865f2'/%3E%3Cpath fill='%23ffffff' d='M28.6 13.7a16.8 16.8 0 0 0-4.2-1.3l-.2.4a12 12 0 0 1 2.9 1.1 13.4 13.4 0 0 0-14.2 0 12 12 0 0 1 2.9-1.1l-.2-.4a16.8 16.8 0 0 0-4.2 1.3C8.8 17.6 8 21.4 8.3 25.1a17 17 0 0 0 5.2 2.6c.4-.6.8-1.2 1.1-1.8-.6-.2-1.2-.5-1.7-.8l.4-.3a12.1 12.1 0 0 0 13.4 0l.4.3c-.6.3-1.1.6-1.7.8.3.6.7 1.2 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.3-.7-8.1-3.1-11.4ZM16.2 22.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm7.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z'/%3E%3C/svg%3E") 8px 14px / 40px 40px no-repeat,
+    /* Divider line */
+    linear-gradient(#35363c, #35363c) 14px 64px / 28px 2px no-repeat,
+    /* Decorative server circles */
+    radial-gradient(circle 19px at 28px 94px, #313338 98%, transparent 100%),
+    radial-gradient(circle 19px at 28px 142px, #313338 98%, transparent 100%),
+    radial-gradient(circle 19px at 28px 190px, #23a55a 98%, transparent 100%);
+}
+
+/* DM channel rows: compact 4px rounded Discord hover/selected state. */
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[role="link"] {
+  border-radius: 6px !important;
+}
+
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"],
+html[data-fmess-chats] [data-fmess-list] [role="row"] a[aria-current="page"]:hover {
+  background: var(--dc-selected) !important;
+  --hover-overlay: transparent !important;
+}
+
+/* Main chat pane in Discord #313338. */
+html[data-fmess-chats] [role="main"],
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] {
+  background: var(--dc-chat) !important;
+  box-shadow: -1px 0 0 var(--dc-line) !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-mw-file-dropzone] [style*="background-image"]:has([role="log"]) {
+  background: transparent !important;
+}
+
+/* Header with Discord's crisp 1px bottom shadow. */
+html[data-fmess-chats] [role="main"] [data-fmess-ui="chat-header"] {
+  background: var(--dc-chat) !important;
+  border-bottom: 1px solid var(--dc-line) !important;
+  box-shadow: 0 1px 0 rgba(4, 4, 5, 0.2) !important;
+}
+
+/* Composer in Discord's rounded #383a40 bar. */
+html[data-fmess-chats] [role="main"] div:has(> [data-fmess-ui="composer"]) {
+  background: var(--dc-chat) !important;
+}
+
+html[data-fmess-chats] [role="main"] [data-fmess-ui="composer"] {
+  margin: 0 16px 16px !important;
+  border-radius: 8px !important;
+  background: var(--dc-field) !important;
+}
+
+/* Filter tabs styled like Discord's dark pill buttons. */
+html[data-fmess-chats] [data-fmess-list] [role="tab"][aria-selected="true"] {
+  background: var(--dc-brand) !important;
+  --primary-deemphasized-button-text: #ffffff !important;
+  --primary-text: #ffffff !important;
+}
+
+/* Tooltips and menus in Discord's #111214 surface. */
+[role="tooltip"],
+[role="tooltip"] .__fb-dark-mode,
+[role="tooltip"] .__fb-light-mode {
+  background: #111214 !important;
+  --primary-text: #f2f3f5 !important;
+  --secondary-text: #b5bac1 !important;
+  --primary-icon: #f2f3f5 !important;
+  --secondary-icon: #b5bac1 !important;
 }

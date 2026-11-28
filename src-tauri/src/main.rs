@@ -20,7 +20,6 @@ mod reminders;
 #[cfg(debug_assertions)]
 mod probe;
 mod settings;
-mod snippets;
 mod themes;
 mod update;
 mod webview;
@@ -111,9 +110,6 @@ fn main() {
             app_lock::disable_lock,
             app_lock::lock_now,
             app_lock::unlock_with_pin,
-            snippets::list_snippets,
-            snippets::save_snippet,
-            snippets::delete_snippet,
             reminders::list_reminders,
             reminders::add_reminder,
             reminders::delete_reminder,
@@ -125,7 +121,6 @@ fn main() {
             let handle = app.handle();
             license::init(handle);
             accounts::init(handle);
-            snippets::init(handle);
             reminders::init(handle);
             let settings = settings::init(handle);
             #[cfg(windows)]

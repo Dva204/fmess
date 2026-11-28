@@ -21,7 +21,6 @@ pub enum Feature {
     MultiAccount,
     AppLock,
     PrivacyBlur,
-    Snippets,
     Reminders,
     AdvancedThemes,
     CommandPalette,
@@ -35,7 +34,6 @@ impl Feature {
         Feature::MultiAccount,
         Feature::AppLock,
         Feature::PrivacyBlur,
-        Feature::Snippets,
         Feature::Reminders,
         Feature::AdvancedThemes,
         Feature::CommandPalette,
@@ -49,7 +47,6 @@ impl Feature {
             Feature::MultiAccount => "multi_account",
             Feature::AppLock => "app_lock",
             Feature::PrivacyBlur => "privacy_blur",
-            Feature::Snippets => "snippets",
             Feature::Reminders => "reminders",
             Feature::AdvancedThemes => "advanced_themes",
             Feature::CommandPalette => "command_palette",
@@ -67,7 +64,6 @@ impl Feature {
             Feature::MultiAccount
             | Feature::AppLock
             | Feature::PrivacyBlur
-            | Feature::Snippets
             | Feature::Reminders
             | Feature::AdvancedThemes
             | Feature::CommandPalette
@@ -131,7 +127,6 @@ mod tests {
         assert_eq!(map.get("multi_account"), Some(&false));
         assert_eq!(map.get("app_lock"), Some(&false));
         assert_eq!(map.get("privacy_blur"), Some(&false));
-        assert_eq!(map.get("snippets"), Some(&false));
         assert_eq!(map.get("reminders"), Some(&false));
         assert_eq!(map.get("advanced_themes"), Some(&false));
         assert_eq!(map.get("command_palette"), Some(&false));

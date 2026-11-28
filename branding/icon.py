@@ -74,6 +74,18 @@ def brand(name):
         # Teams' logo alone (20 units from 2,2), on a white square as its app shows it.
         return f'''<g filter="url(#logoshadow)"><path d="{SQUIRCLE}" fill="#ffffff"/></g>
 <g transform="translate(176,176) scale(28)">{inner(logo)}</g>'''
+    if name == "telegram":
+        # Telegram's paper plane (100x100) on Telegram's sky-blue gradient squircle.
+        return f'''<g filter="url(#logoshadow)"><path d="{SQUIRCLE}" fill="url(#tg)"/></g>
+<g transform="translate(194,218) scale(6.0)">{inner(logo)}</g>'''
+    if name == "discord":
+        # Discord's Clyde mark (127.14x96.36) on Discord Blurple squircle.
+        return f'''<g filter="url(#logoshadow)"><path d="{SQUIRCLE}" fill="url(#dc)"/></g>
+<g transform="translate(216,288) scale(4.66)">{inner(logo)}</g>'''
+    if name == "imessage":
+        # Apple Messages solid white speech bubble (100x100) on vibrant green squircle.
+        return f'''<g filter="url(#logoshadow)"><path d="{SQUIRCLE}" fill="url(#im)"/></g>
+<g transform="translate(192,202) scale(6.4)">{inner(logo)}</g>'''
     # WhatsApp's is the bubble alone: on a green square, as its app shows it,
     # without the logo's grey shadow (filter a) or the path drawn under the
     # same one again (its gradient isn't in the file).
@@ -89,6 +101,9 @@ def themed(size, name):
 <defs>
   <filter id="logoshadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/></filter>
   <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FE07A"/><stop offset="1" stop-color="#1FAF4B"/></linearGradient>
+  <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient>
+  <linearGradient id="dc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A76FF"/><stop offset="1" stop-color="#5865F2"/></linearGradient>
+  <linearGradient id="im" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65F278"/><stop offset="1" stop-color="#1FCE37"/></linearGradient>
 </defs>
 {brand(name)}
 <g transform="translate(600,600) scale(0.41)">{badge}</g>
@@ -97,7 +112,7 @@ def themed(size, name):
 if __name__ == "__main__":
     if sys.argv[1] == "--themes":
         out = pathlib.Path(sys.argv[2])
-        for name in ("zalo", "whatsapp", "teams"):
+        for name in ("zalo", "whatsapp", "teams", "telegram", "discord", "imessage"):
             for size in (256, 512):
                 (out / f"{name}-{size}.svg").write_text(themed(size, name))
         sys.exit()

@@ -41,11 +41,7 @@ sandbox.window.__amessHasFeature = (f) => f === 'privacy_blur';
 sandbox.window.__fmessSettings = { privacyBlur: true };
 
 vm.runInNewContext(proSrc, sandbox);
-const { expandSnippetTemplate, currentThreadId, applyBlur } = sandbox.window.__amessProHelpers;
-
-if (expandSnippetTemplate('Hi {ten}!', 'An') !== 'Hi An!') throw new Error('template expansion failed');
-if (expandSnippetTemplate('Hi {ten}!', '') !== 'Hi !') throw new Error('empty name expansion failed');
-console.log('PASS snippet {ten} template expansion works without reading messages');
+const { currentThreadId, applyBlur } = sandbox.window.__amessProHelpers;
 
 if (currentThreadId() !== '99887766') throw new Error('thread ID parse failed');
 console.log('PASS thread ID parsed from /messages/e2ee/t/<id>');
