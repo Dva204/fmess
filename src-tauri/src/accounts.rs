@@ -165,7 +165,7 @@ pub fn list_accounts<R: Runtime>(app: AppHandle<R>) -> AccountsView {
 }
 
 #[tauri::command]
-pub fn add_account<R: Runtime>(app: AppHandle<R>, name: String) -> Result<AccountsView, String> {
+pub async fn add_account<R: Runtime>(app: AppHandle<R>, name: String) -> Result<AccountsView, String> {
     features::require(&app, Feature::MultiAccount)?;
     let trimmed = name.trim();
     if trimmed.is_empty() {
@@ -185,7 +185,7 @@ pub fn add_account<R: Runtime>(app: AppHandle<R>, name: String) -> Result<Accoun
     };
     let settings = settings::current(&app);
     webview::create_account_window(&app, &id, &settings).map_err(|e| e.to_string())?;
-    switch_account(app.clone(), id)
+    switch_account(app.clone(), id).await
 }
 
 #[tauri::command]
@@ -211,7 +211,7 @@ pub fn rename_account<R: Runtime>(app: AppHandle<R>, id: String, name: String) -
 }
 
 #[tauri::command]
-pub fn remove_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<AccountsView, String> {
+pub async fn remove_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<AccountsView, String> {
     features::require(&app, Feature::MultiAccount)?;
     if id == DEFAULT_ACCOUNT_ID {
         return Err("Primary account cannot be removed".into());
@@ -232,7 +232,7 @@ pub fn remove_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<Accou
         }
         save(&app, &guard)?;
     }
-    let _ = switch_account(app.clone(), DEFAULT_ACCOUNT_ID.to_string());
+    let _ = switch_account(app.clone(), DEFAULT_ACCOUNT_ID.to_string()).await;
     let total = update_unread(&app, MAIN_WINDOW, 0);
     if let Some(win) = app.get_webview_window(MAIN_WINDOW) {
         badge::apply_count(&win, total);
@@ -241,7 +241,7 @@ pub fn remove_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<Accou
 }
 
 #[tauri::command]
-pub fn switch_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<AccountsView, String> {
+pub async fn switch_account<R: Runtime>(app: AppHandle<R>, id: String) -> Result<AccountsView, String> {
     features::require(&app, Feature::MultiAccount)?;
     let exists = {
         let state = app.state::<AccountsState>();

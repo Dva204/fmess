@@ -30,10 +30,6 @@
     return el ? (el.textContent || '').trim() : '';
   }
 
-  function expandSnippetTemplate(content, chatName) {
-    return String(content || '').replace(/\{ten\}/g, (chatName || '').trim());
-  }
-
   // -------------------------------------------------------------------------
   // Pro #3: Privacy Mode (Blur) — pure CSS/marks, never reads message content
   // -------------------------------------------------------------------------
@@ -117,12 +113,13 @@
         document.getElementById('amess-account-bar')?.remove();
         return;
       }
+      if (!document.body) return;
       let bar = document.getElementById('amess-account-bar');
       if (!bar) {
         bar = document.createElement('div');
         bar.id = 'amess-account-bar';
-        bar.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:99990;display:flex;gap:6px;padding:6px 8px;border-radius:12px;background:rgba(28,28,30,0.88);backdrop-filter:blur(10px);color:#fff;font:12px system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.28);';
-        document.body?.appendChild(bar);
+        bar.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:2147483640;display:flex;gap:6px;padding:6px 8px;border-radius:12px;background:rgba(28,28,30,0.92);backdrop-filter:blur(10px);color:#fff;font:12px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,0.35);';
+        document.body.appendChild(bar);
       }
       bar.innerHTML = '';
       cachedAccounts.forEach((acct, idx) => {
@@ -137,55 +134,10 @@
       });
     } catch {}
   }
-  setInterval(refreshAccountBar, 10000);
-  setTimeout(refreshAccountBar, 1500);
-
-  // -------------------------------------------------------------------------
-  // Pro #4: Quick Reply Snippets (/trigger + Tab) — NEVER auto-sends
-  // -------------------------------------------------------------------------
-  let cachedSnippets = [];
-  async function loadSnippets() {
-    if (!hasFeature('snippets')) return [];
-    try {
-      cachedSnippets = (await invoke('list_snippets')) || [];
-    } catch {
-      cachedSnippets = [];
-    }
-    return cachedSnippets;
-  }
-
-  function insertIntoComposer(text) {
-    const box = document.querySelector(SEL.composer);
-    if (!box) return false;
-    box.focus();
-    document.execCommand('insertText', false, text);
-    // Intentionally NEVER dispatches Enter — user always reviews and sends manually.
-    return true;
-  }
-
-  document.addEventListener('keydown', async (e) => {
-    if (e.key === 'Tab' && hasFeature('snippets')) {
-      const box = document.querySelector(SEL.composer);
-      if (!box || !box.contains(document.activeElement)) return;
-      const sel = window.getSelection();
-      const text = sel?.anchorNode?.textContent || '';
-      const m = /(?:^|\s)\/([a-zA-Z0-9_-]{1,32})$/.exec(text.slice(0, sel?.anchorOffset || 0));
-      if (!m) return;
-      const list = cachedSnippets.length ? cachedSnippets : await loadSnippets();
-      const match = list.find((s) => s.trigger.toLowerCase() === m[1].toLowerCase());
-      if (!match) return;
-      e.preventDefault();
-      // Replace the typed `/trigger` with the expanded snippet text
-      const range = document.createRange();
-      const end = sel.anchorOffset;
-      const start = end - (m[1].length + 1);
-      range.setStart(sel.anchorNode, Math.max(0, start));
-      range.setEnd(sel.anchorNode, end);
-      sel.removeAllRanges();
-      sel.addRange(range);
-      document.execCommand('insertText', false, expandSnippetTemplate(match.content, currentChatName()));
-    }
-  }, true);
+  setInterval(refreshAccountBar, 5000);
+  window.addEventListener('DOMContentLoaded', refreshAccountBar);
+  window.addEventListener('focus', refreshAccountBar);
+  setTimeout(refreshAccountBar, 1200);
 
   // -------------------------------------------------------------------------
   // Pro #5: Per-Chat Reminders & Notes Modal (Cmd/Ctrl+Shift+R)
@@ -375,5 +327,5 @@
   }, true);
 
   // Expose testable helpers on window for tests/pro-features.mjs
-  window.__amessProHelpers = { expandSnippetTemplate, currentThreadId, applyBlur };
+  window.__amessProHelpers = { currentThreadId, applyBlur };
 })();

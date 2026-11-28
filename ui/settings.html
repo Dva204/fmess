@@ -393,7 +393,7 @@
     <div class="themes" id="themes" role="radiogroup" aria-label="Theme" data-i18n-label="theme"></div>
     <label class="row">
       <span class="label"><span data-i18n="themeIcon">App icon follows the theme</span>
-        <span class="hint" data-i18n="themeIconHint">With Zalo, WhatsApp or Teams, the icon shows that app's logo with an aMess badge.</span>
+        <span class="hint" data-i18n="themeIconHint">With Zalo, WhatsApp, Teams, Telegram, Discord or iMessage, the icon shows that app's logo with an aMess badge.</span>
       </span>
       <span class="switch"><input type="checkbox" data-key="themeIcon"><span></span></span>
     </label>
@@ -471,16 +471,6 @@
           <button type="button" id="lock-now-btn" data-i18n="lockNow">Lock</button>
         </span>
       </div>
-      <div class="row">
-        <span class="label"><span data-i18n="proSnippets">Quick Reply Snippets (/trigger + Tab)</span>
-          <span class="hint" id="snippets-list">No snippets yet. Never auto-sends.</span>
-        </span>
-        <span class="actions">
-          <input type="text" id="snip-trigger" placeholder="/hi" style="width:70px;">
-          <input type="text" id="snip-content" placeholder="Hi {ten}!" style="width:140px;">
-          <button type="button" id="add-snip-btn" data-i18n="save">Save</button>
-        </span>
-      </div>
     </div>
   </section>
 
@@ -522,7 +512,6 @@
     proAccounts: 'Nhiều tài khoản (phiên tách biệt)',
     proAppLock: 'Khóa ứng dụng (PIN)',
     proAppLockHint: 'Lưu dạng băm SHA-256 có muối. Tự khóa khi không hoạt động.',
-    proSnippets: 'Mẫu trả lời nhanh (/tên + Tab)',
     save: 'Lưu',
     lockNow: 'Khóa ngay',
     licensesBody: 'Phát triển từ fMess (giấy phép MIT, © fMess contributors). Xây dựng bằng Tauri, Rust, cssparser, fontdb, ed25519-dalek và các thư viện mã nguồn mở. aMess không liên kết với Meta.',
@@ -587,7 +576,7 @@
     add: 'Thêm…',
     remove: 'Xoá',
     themeIcon: 'Biểu tượng ứng dụng theo theme',
-    themeIconHint: 'Với Zalo, WhatsApp hoặc Teams, biểu tượng là logo của app đó kèm huy hiệu aMess.',
+    themeIconHint: 'Với Zalo, WhatsApp, Teams, Telegram, Discord hoặc iMessage, biểu tượng là logo của app đó kèm huy hiệu aMess.',
     appIcon: 'Biểu tượng ứng dụng',
     appIconHint: 'Dùng ảnh .png hoặc .ico của bạn làm biểu tượng aMess trên Dock, thanh tác vụ và khay hệ thống. Màn hình chờ sẽ đổi theo từ lần mở app sau.',
     choose: 'Chọn…',
@@ -959,10 +948,26 @@
     if (proSec) proSec.hidden = !isPro;
     if (isPro) {
       invoke('list_accounts').then((v) => {
-        document.getElementById('accounts-list').textContent = (v.accounts || []).map((a) => `${a.name}${a.id === v.activeId ? ' ★' : ''}`).join(', ');
-      }, () => {});
-      invoke('list_snippets').then((list) => {
-        document.getElementById('snippets-list').textContent = list.length ? list.map((s) => `/${s.trigger}`).join(', ') : say('No snippets yet. Never auto-sends.', 'Chưa có mẫu nào. Không tự động gửi.');
+        const box = document.getElementById('accounts-list');
+        box.innerHTML = '';
+        (v.accounts || []).forEach((a) => {
+          const wrap = document.createElement('span');
+          wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin:4px 8px 0 0;';
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.textContent = a.id === v.activeId ? `${a.name} ★` : a.name;
+          sw.onclick = () => invoke('switch_account', { id: a.id }).then(() => renderPlan(window.__amessPlan), showError);
+          wrap.appendChild(sw);
+          if (a.id !== 'default') {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.textContent = '×';
+            del.title = say('Remove account', 'Xóa tài khoản');
+            del.onclick = () => invoke('remove_account', { id: a.id }).then(() => renderPlan(window.__amessPlan), showError);
+            wrap.appendChild(del);
+          }
+          box.appendChild(wrap);
+        });
       }, () => {});
       invoke('get_lock_status').then((st) => {
         document.getElementById('lock-status-hint').textContent = st.enabled
@@ -982,11 +987,6 @@
     try { await invoke('set_lock_pin', { pin, autoLockMinutes: mins, biometricEnabled: false }); document.getElementById('lock-pin-input').value = ''; renderPlan(await invoke('get_plan_status')); } catch (err) { showError(err); }
   });
   document.getElementById('lock-now-btn').addEventListener('click', () => invoke('lock_now').catch(showError));
-  document.getElementById('add-snip-btn').addEventListener('click', async () => {
-    const trigger = document.getElementById('snip-trigger').value;
-    const content = document.getElementById('snip-content').value;
-    try { await invoke('save_snippet', { id: null, trigger, content }); document.getElementById('snip-trigger').value = ''; document.getElementById('snip-content').value = ''; renderPlan(await invoke('get_plan_status')); } catch (err) { showError(err); }
-  });
   document.getElementById('activate-license').addEventListener('click', async () => {
     const input = document.getElementById('license-key-input');
     const key = input.value.trim();
