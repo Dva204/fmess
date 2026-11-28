@@ -225,27 +225,55 @@ pub fn get_lock_status<R: Runtime>(app: AppHandle<R>) -> LockStatus {
 #[tauri::command]
 pub fn set_lock_pin<R: Runtime>(
     app: AppHandle<R>,
+    current_pin: Option<String>,
     pin: String,
     auto_lock_minutes: u32,
     biometric_enabled: bool,
 ) -> Result<LockStatus, String> {
     features::require(&app, Feature::AppLock)?;
-    let trimmed = pin.trim();
-    if trimmed.len() < 4 || trimmed.len() > 32 {
-        return Err("PIN must be between 4 and 32 characters".into());
+    let lang = i18n::current(&app);
+    let state = app.state::<LockState>();
+    let existing = state.config.lock().unwrap().clone();
+
+    if existing.enabled {
+        let cur = current_pin.as_deref().map(str::trim).unwrap_or("");
+        if cur.is_empty() || !verify_pin(cur, &existing.salt_b64, &existing.pin_hash_b64) {
+            return Err(pick(
+                lang,
+                "Current PIN is incorrect.",
+                "Mã PIN hiện tại không đúng.",
+            )
+            .into());
+        }
     }
-    let mut salt = [0u8; 16];
-    rand::rngs::OsRng.fill_bytes(&mut salt);
-    let digest = hash_pin(trimmed, &salt);
+
+    let trimmed = pin.trim();
+    let (salt_b64, pin_hash_b64) = if existing.enabled && trimmed.is_empty() {
+        // Keep existing PIN, only update auto-lock / biometric settings.
+        (existing.salt_b64, existing.pin_hash_b64)
+    } else {
+        if trimmed.len() < 4 || trimmed.len() > 32 {
+            return Err(pick(
+                lang,
+                "PIN must be between 4 and 32 characters.",
+                "Mã PIN phải có từ 4 đến 32 ký tự.",
+            )
+            .into());
+        }
+        let mut salt = [0u8; 16];
+        rand::rngs::OsRng.fill_bytes(&mut salt);
+        let digest = hash_pin(trimmed, &salt);
+        (STANDARD.encode(salt), STANDARD.encode(digest))
+    };
+
     let next = LockConfig {
         enabled: true,
-        salt_b64: STANDARD.encode(salt),
-        pin_hash_b64: STANDARD.encode(digest),
+        salt_b64,
+        pin_hash_b64,
         auto_lock_minutes,
         biometric_enabled: biometric_enabled && biometric_supported(),
     };
     save(&app, &next)?;
-    let state = app.state::<LockState>();
     *state.config.lock().unwrap() = next;
     state.last_activity.store(now_secs(), Ordering::Relaxed);
     Ok(status_of(&app))
@@ -254,11 +282,17 @@ pub fn set_lock_pin<R: Runtime>(
 #[tauri::command]
 pub fn disable_lock<R: Runtime>(app: AppHandle<R>, pin: String) -> Result<LockStatus, String> {
     features::require(&app, Feature::AppLock)?;
+    let lang = i18n::current(&app);
     let state = app.state::<LockState>();
     {
         let cfg = state.config.lock().unwrap();
         if cfg.enabled && !verify_pin(pin.trim(), &cfg.salt_b64, &cfg.pin_hash_b64) {
-            return Err("Incorrect PIN".into());
+            return Err(pick(
+                lang,
+                "Current PIN is incorrect.",
+                "Mã PIN hiện tại không đúng.",
+            )
+            .into());
         }
     }
     let cleared = LockConfig::default();
